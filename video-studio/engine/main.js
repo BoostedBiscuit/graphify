@@ -67,15 +67,25 @@ async function boot() {
     };
   };
 
-  window.renderFrame = (t) => {
+  // o.camera { from, look, fov } replaces the shot's camera (thumbnails);
+  // o.overlay === false leaves out all type and dust (picture only).
+  window.renderFrame = (t, o = {}) => {
     const ctx = ctxAt(t);
     world.update(ctx);
+    if (o.camera) {
+      camera.position.set(...o.camera.from); camera.lookAt(...o.camera.look);
+      if (o.camera.fov) camera.fov = o.camera.fov;
+      camera.updateProjectionMatrix();
+    }
     kit.updateAll(world.scene, t, camera);
     post.render(world.scene, camera, t);
-    overlay.draw(renderer.domElement, t);
+    if (o.overlay === false) {
+      const x = out.getContext('2d');
+      x.imageSmoothingEnabled = W >= OW; x.drawImage(renderer.domElement, 0, 0, out.width, out.height);
+    } else overlay.draw(renderer.domElement, t);
     return out.toDataURL('image/png');
   };
-  window.__world = world; window.__camera = camera; // for debugging tools
+  window.__world = world; window.__camera = camera; window.__ep = ep; // for debugging tools and tools/thumb.mjs
   window.__meta = { total: sched.total, fps: ep.script.fps || 30, sched: JSON.parse(JSON.stringify(sched)) };
   window.__ready = true;
 }

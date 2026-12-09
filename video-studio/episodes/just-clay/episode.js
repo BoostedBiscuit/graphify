@@ -15,6 +15,17 @@ export const script = {
   post: { vignette: 0.32, desat: 0.12, contrast: 1.0, saturation: 1.04, grain: 0.018 },
 };
 
+// Post thumbnail (tools/thumb.mjs): the last shot after Jesus' final line, glow
+// full, from low in front so the dusk sky leaves room for the title.
+export const thumb = {
+  t: 50.2,
+  camera: { from: [0.37, 0.66, 3.0], look: [0.37, 1.32, 0], fov: 46 },
+  kicker: 'Little Clay Stories · Episode 1',
+  title: ['Why the', 'crack?'],
+  accent: 1, // the line set in gold
+  glow: 'crack', // a soft extra glow on this point so it reads at phone size
+};
+
 const PI = Math.PI;
 
 export function build({ kit, chars, camera, sched }) {
@@ -369,5 +380,8 @@ export function build({ kit, chars, camera, sched }) {
     };
   }
 
-  return { scene, update, mascot };
+  // screen anchors for tools/thumb.mjs
+  const points = () => ({ crack: crack().c.clone().addScaledVector(crack().n, 0.03) });
+
+  return { scene, update, mascot, points };
 }
