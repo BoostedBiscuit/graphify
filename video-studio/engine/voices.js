@@ -3,9 +3,10 @@
 // to requests for api.elevenlabs.io.
 //
 // House rules for dialogue (from the user):
-//  - Pauses: write them into the spoken text with commas, ellipses (…) or line
-//    breaks. Each script line has `text` (the caption) and `say` (what the voice
-//    reads, with those pause marks); `say` falls back to `text`.
+//  - Pauses: only Jesus pauses. His lines get pause marks in the spoken text
+//    (commas, ellipses (…) or line breaks). Everyone else reads plain sentences.
+//    Each script line has `text` (the caption) and optionally `say` (what the
+//    voice reads, if different); `say` falls back to `text`.
 //  - Stability: higher keeps a voice calm and steady; lower adds emotion but can
 //    sound less consistent. Jesus stays high. Clay runs lower because their lines
 //    swing from sad to happy. A line can override it with `stability`.
