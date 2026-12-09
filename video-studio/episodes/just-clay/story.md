@@ -1,6 +1,6 @@
 # "Just Clay" — episode 1 story (draft for review)
 
-**Status:** draft, not produced. Nothing gets rendered until this story is approved.
+**Status:** approved; voices recorded. Scene and shots not built yet.
 
 **In one sentence:** Clay looks at everyone else and feels plain and cracked.
 Jesus shows them they were shaped on purpose. When the "perfect" neighbor admits she is struggling too,
@@ -55,26 +55,26 @@ How the new lines fit together:
 - "You were never just clay" (16) pays off the title and the opening question.
 
 ## Closing verse card
-> "But we have this treasure in jars of clay to show that this all-surpassing power is from God and not from us."
-> — 2 Corinthians 4:7
+> "But we have this treasure in earthen vessels, that the excellency of the power may be of God, and not of us."
+> — 2 Corinthians 4:7 KJV
 
-This is the NIV wording as I remember it, the same translation the style test used for Matthew 6:34. Please check the
-exact wording against a printed Bible or the publisher's text before release (see the notes below).
+The KJV was chosen by the user. The wording was checked against a public KJV text. The card stays on screen for
+about 10 seconds so there is room for the worship music added afterwards.
 
-## Estimated runtime
-About **50 seconds** including the verse card. Jesus speaks for about 22 seconds of it, Clay about 15 and the Neighbor about 3.
+## Runtime and voices
+The runtime is measured from the recorded voices, not estimated (see `script.js` and `tools/tts.mjs`).
 
-This is the project's word-count estimate (`estimateDuration` in `engine/timeline.js`), not measured audio.
-The real length is known only after the voices are generated, and it could easily move by a few seconds.
-If it runs long, the easiest cut is beat 3 (the Sparrow and Lamb shot). If it runs short, beats 10 and 12
-can hold a little longer without adding words.
+Voices (ElevenLabs):
+- **Jesus:** the user's chosen voice, slowed and steady.
+- **Clay:** sample 1.
+- **Neighbor:** sample 3.
+
+Only Jesus's lines carry pause marks. The music is added by the user afterwards, so the video has no music bed.
 
 ## Notes and things to decide
 1. **Clay's name.** It is still a placeholder. No line uses it, so this doesn't block anything.
-2. **Bible translation and permissions.** NIV and ESV are copyrighted, and their publishers have quotation
-   policies. I'm not certain of the current terms for social video, so please check the publisher's
-   permissions page. KJV ("treasure in earthen vessels") and the World English Bible are the usual
-   public-domain options. As far as I know, the KJV is still under Crown rights in the UK.
+2. **Bible translation (decided: KJV).** The KJV is public domain in most countries. As far as I know, it is
+   still under Crown rights in the UK.
 3. **Jesus's lines are written dialogue, not scripture quotes.** The ideas behind them come from:
    - the potter and clay image in Isaiah 64:8;
    - "through him all things were made" in John 1:3 and Colossians 1:16, which is why Jesus can say "My thumbprint";
@@ -85,5 +85,6 @@ can hold a little longer without adding words.
 5. **The crack-and-light idea** is also common in songs and sayings. The lines here are our own wording.
    If you want to stay further away from familiar phrasing, the main thing to avoid is the line
    "that's how the light gets in."
-6. **Voices.** This story needs a third voice, a woman's, for the Neighbor (one line). Another option is to make
-   her silent: she just sits, takes off her glasses and sighs. That keeps the video to two voices, but the twist becomes less clear.
+6. **Voices (decided).** Jesus uses the user's chosen voice, Clay uses sample 1 and the Neighbor uses sample 3.
+7. **Music (added by the user).** The worship music is added afterwards. The verse card stays up for about
+   10 seconds, and the video ships with dialogue only.

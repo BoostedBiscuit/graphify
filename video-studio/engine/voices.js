@@ -20,9 +20,10 @@ export const VOICES = {
   // (about 3.6 words/s in our test), so it is slowed down and kept steady to
   // sound calm, deep and measured (about 2.7 words/s, pitch around 84 Hz).
   JESUS: { id: 'dt1IPZLz9sUleSHMaPp9', settings: { ...base, stability: 0.75, speed: 0.8 } },
-  // Clay: voice not chosen yet (samples in out/voices/auditions). Lower stability
-  // for a more emotional read.
-  CLAY: { id: null, settings: { ...base, stability: 0.45, speed: 0.95 } },
-  // Neighbor: voice not chosen yet.
-  NEIGHBOR: { id: null, settings: { ...base, stability: 0.55, speed: 0.95 } },
+  // Clay: chosen by the user from the samples (ElevenLabs premade voice, which I
+  // believe is "Chris"). Lower stability for a more emotional read.
+  CLAY: { id: 'iP95p4xoKVk53GoZ742B', settings: { ...base, stability: 0.45, speed: 0.95 } },
+  // Neighbor: chosen by the user from the samples (premade voice, which I believe
+  // is "Laura").
+  NEIGHBOR: { id: 'FGY2WhTYpPnrIDTdsKH5', settings: { ...base, stability: 0.55, speed: 0.95 } },
 };

@@ -14,8 +14,11 @@ export const script = {
   },
   hook: { text: '"Jesus, why am I\njust grey clay...\nwith a crack?"', sub: 'turn the sound on', untilBeat: 1 },
   follow: { atBeat: 12, offset: 0.35, dur: 4.0, text: 'Follow for more' },
-  // Wording to be checked against the chosen translation before release.
-  verse: { text: 'But we have this treasure in jars of clay to show that this all-surpassing power is from God and not from us.', ref: '2 Corinthians 4:7' },
+  // KJV (public domain in most countries), wording checked against a KJV text.
+  verse: { text: 'But we have this treasure in earthen vessels, that the excellency of the power may be of God, and not of us.', ref: '2 Corinthians 4:7 KJV' },
+  // The verse card stays up for 10 s (0.35 fade in + 9.4 hold + 0.25 fade out)
+  // so there is room for the worship music the user will add.
+  rhythm: { verseHold: 9.4 },
   beats: [
     { shot: 'two', lines: [{ who: 'CLAY', text: 'Jesus, look at them.' }] },
     { shot: 'neighborPass', lines: [{ who: 'CLAY', text: 'She has it all together.' }] },
