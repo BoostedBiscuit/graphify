@@ -40,10 +40,10 @@ Lines marked **(new)** were added in this version. Jesus now has 8 lines (he had
 | 6 | Over Jesus's shoulder | Jesus and Clay from behind, looking out at the busy square. | **JESUS (new):** "And you're only seeing their outside." |
 | 7 | Thumbprint insert | Jesus's finger rests on the fingerprint pressed into Clay's upper arm (already part of Clay's design). | **JESUS:** "See this? That's My thumbprint." |
 | 8 | Low angle on Jesus | Jesus looks at Clay with quiet pride. | **JESUS (new):** "I shaped you with My own hands. On purpose." |
-| 9 | Clay, unsure | Clay's hand is still over the crack. *Worried.* | **CLAY (new):** "Then why the crack?" |
+| 9 | Clay, unsure | Clay's hand is still over the crack. *Worried.* | **CLAY (new):** "Then why the crack, Jesus?" |
 | 10 | Jesus nods | Jesus nods toward the square, with a small smile. Short beat. | **JESUS (new):** "Look again." |
 | 11 | The twist | The light turns to dusk. The Neighbor sits down heavily on the wall next to them, takes off her glasses and rubs her eyes. | **NEIGHBOR:** "Some days I feel like I'm falling apart." |
-| 12 | Clay's glow | Clay looks at her, then slowly lowers the hand from the crack. The crack starts to glow warm gold and lights her face. | **CLAY:** "...Me too." |
+| 12 | Clay's glow | Clay looks at her, then slowly lowers the hand from the crack. The crack starts to glow warm gold and lights her face. | **CLAY:** "Me... too." |
 | 13 | Jesus, warm | Jesus smiles, watching the glow. | **JESUS:** "That's what the crack is for." |
 | 14 | Faces in the glow | The Neighbor looks up and smiles a little. The Sparrow hops down beside Clay and the Lamb settles at Clay's feet. | **JESUS (new):** "The light was always Mine. And the crack just lets her see it." |
 | 15 | Clay close-up | Clay sits up straighter, hand down, glow steady. *Happy.* | **CLAY:** "Then I'll stop hiding it." |
