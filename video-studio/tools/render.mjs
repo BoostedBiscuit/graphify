@@ -26,7 +26,7 @@ function args() {
   return a;
 }
 
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.css': 'text/css' };
 export function serve(root = ROOT) {
   return new Promise((resolve) => {
     const srv = http.createServer((req, res) => {
