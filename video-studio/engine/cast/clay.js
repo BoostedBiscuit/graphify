@@ -1,7 +1,7 @@
 // THE CLAY PERSON — the show's recurring main character.
 // "We are the clay, you are the potter" (Isaiah 64:8); "we have this treasure
 // in jars of clay" (2 Corinthians 4:7).
-// Design: a terracotta figure whose torso is a thrown clay jar (soft throwing
+// Design: a grey clay figure whose torso is a thrown clay jar (soft throwing
 // rings, a rim at the neck), chunky coil-rolled arms and legs, a round sculpted
 // head with a pinched curl on top (signature silhouette), the potter's
 // fingerprints pressed into the clay, and one small crack over the heart with
@@ -11,8 +11,10 @@ import { buildSkeleton, Builder, assemble, rng } from '../lowpoly.js';
 import { addHumanFace } from './human.js';
 
 export const CLAY = {
-  base: '#c4683f', light: '#d27a4e', dark: '#a7532f', feet: '#9c4b2a',
-  brow: '#8a4022', lip: '#4e1d0c', eye: '#24120a', crack: '#3b1a0d', glow: '#ffd47e', print: '#b65f39', printIn: '#cb7549',
+  // Unfired grey clay: a neutral grey with a faint warm cast so the lavender
+  // studio light doesn't turn it blue. The crack keeps its warm gold glow.
+  base: '#8e8a85', light: '#a19d97', dark: '#77736e', feet: '#66625e',
+  brow: '#4d4945', lip: '#2b2725', eye: '#1a1816', crack: '#2a2623', glow: '#ffd47e', print: '#86827c', printIn: '#9b9791',
 };
 
 const lerp = (a, b, u) => a + (b - a) * u;
