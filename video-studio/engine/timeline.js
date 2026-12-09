@@ -14,6 +14,7 @@ export const RHYTHM = {
   preLine: 0.2,       // silence between a cut and the first line of a shot
   lineGap: 0.25,      // silence between two lines in the same shot
   tail: 0.05,         // picture after the last line of a shot, before the cut
+  turnGap: 0,         // extra silence when a different character speaks next
   verseDelay: 0.7,
   verseFadeIn: 0.35,
   verseHold: 2.6,
@@ -45,7 +46,9 @@ export function schedule(script, timing = {}) {
 
   script.beats.forEach((beat, bi) => {
     const start = t;
-    const pre = beat.pre ?? (bi === 0 ? R.leadIn : R.preLine);
+    const prevWho = lines.length ? lines.at(-1).who : null;
+    const turn = prevWho && beat.lines?.length && beat.lines[0].who !== prevWho ? R.turnGap : 0;
+    const pre = beat.pre ?? (bi === 0 ? R.leadIn : R.preLine + turn);
     let cursor = start + pre;
     const beatLines = beat.lines || [];
     beatLines.forEach((ln, li) => {
