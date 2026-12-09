@@ -1,6 +1,6 @@
 # "Just Clay" — episode 1 story (draft for review)
 
-**Status:** approved; voices recorded. Scene and shots not built yet.
+**Status:** approved; voices recorded; picture built (`episode.js`, village set in `engine/sets/village.js`).
 
 **In one sentence:** Clay looks at everyone else and feels plain and cracked.
 Jesus shows them they were shaped on purpose. When the "perfect" neighbor admits she is struggling too,
@@ -64,12 +64,13 @@ about 10 seconds so there is room for the worship music added afterwards.
 ## Runtime and voices
 The runtime is measured from the recorded voices, not estimated (see `script.js` and `tools/tts.mjs`).
 
-Voices (ElevenLabs):
-- **Jesus:** the user's chosen voice, slowed and steady.
-- **Clay:** sample 1.
-- **Neighbor:** sample 3.
+Voices (ElevenLabs, settings in `engine/voices.js`):
+- **Jesus:** the user's chosen voice, used as-is (no custom settings).
+- **Clay:** sample 1, on the v3 model with emotion cues (frustrated and raised at first, then soft, then hopeful), normal speed.
+- **Neighbor:** sample 3, used as-is.
 
-Only Jesus's lines carry pause marks. The music is added by the user afterwards, so the video has no music bed.
+The user wrote the pause marks in every character's lines. Total runtime is about 61 s, including the 10 s
+verse card. The music is added by the user afterwards, so the video has no music bed.
 
 ## Notes and things to decide
 1. **Clay's name.** It is still a placeholder. No line uses it, so this doesn't block anything.

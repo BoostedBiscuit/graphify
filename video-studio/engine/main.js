@@ -7,7 +7,6 @@ import { schedule, beatAt, lineAt, talkEnergy } from './timeline.js';
 import { Post } from './post.js';
 import { Overlay, loadFonts } from './overlay.js';
 
-const W = 360, H = 640; // internal render resolution (upscaled 2x, nearest)
 const qs = new URLSearchParams(location.search);
 
 async function boot() {
@@ -20,22 +19,31 @@ async function boot() {
   }
   const sched = schedule(ep.script, timing);
 
+  // Render settings. Default: the reference look (360x640, upscaled 2x with
+  // nearest neighbour, no tone mapping). An episode can ask for the clean cast
+  // look instead, e.g. render: { w: 1080, h: 1920, out: [1080, 1920], msaa: 4, aces: true }.
+  const RS = ep.script.render || {};
+  const W = RS.w || 360, H = RS.h || 640;
+  const [OW, OH] = RS.out || [720, 1280];
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1);
   renderer.setSize(W, H, false);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.type = RS.softShadows ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  if (RS.aces) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = RS.exposure ?? 1.0; }
 
   const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 2500);
-  const world = ep.build({ THREE, kit, chars, camera, sched });
-  const post = new Post(renderer, W, H, ep.script.post || {});
+  const world = ep.build({ THREE, kit, chars, camera, sched, renderer });
+  const post = new Post(renderer, W, H, { msaa: RS.msaa || 0, ...(ep.script.post || {}) });
 
   // mascot for the follow pill (own tiny renderer, transparent background)
   let mascot = null;
   if (ep.script.follow && world.mascot) {
-    const mr = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
-    mr.setPixelRatio(1); mr.setSize(48, 64, false); mr.outputColorSpace = THREE.SRGBColorSpace;
+    const ms_ = RS.mascotScale || 1;
+    const mr = new THREE.WebGLRenderer({ antialias: ms_ > 1, alpha: true, preserveDrawingBuffer: true });
+    mr.setPixelRatio(1); mr.setSize(48 * ms_, 64 * ms_, false); mr.outputColorSpace = THREE.SRGBColorSpace;
+    if (RS.aces) mr.toneMapping = THREE.ACESFilmicToneMapping;
     const ms = new THREE.Scene();
     ms.add(new THREE.HemisphereLight('#dfeeff', '#6d5c48', 1.4));
     const dl = new THREE.DirectionalLight('#fff1dc', 2.2); dl.position.set(-2, 3, 4); ms.add(dl);
@@ -46,7 +54,8 @@ async function boot() {
   }
 
   const out = document.getElementById('out');
-  const overlay = new Overlay(out, ep.script, sched, { mascot });
+  out.width = OW; out.height = OH;
+  const overlay = new Overlay(out, ep.script, sched, { mascot, smooth: W >= OW });
 
   const ctxAt = (t) => {
     const beat = beatAt(sched, t);
@@ -66,6 +75,7 @@ async function boot() {
     overlay.draw(renderer.domElement, t);
     return out.toDataURL('image/png');
   };
+  window.__world = world; window.__camera = camera; // for debugging tools
   window.__meta = { total: sched.total, fps: ep.script.fps || 30, sched: JSON.parse(JSON.stringify(sched)) };
   window.__ready = true;
 }

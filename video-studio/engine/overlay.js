@@ -28,6 +28,8 @@ export class Overlay {
     this.script = script; this.sched = sched;
     this.cast = script.cast || {};
     this.mascot = o.mascot || null; // { canvas, render(t) }
+    this.smooth = !!o.smooth;        // picture already at output size: no pixel upscale
+    this.S = canvas.width / 720;     // typography is laid out on a 720x1280 grid
     const r = rng(script.seed ?? 5);
     this.dust = Array.from({ length: o.dust ?? 46 }, () => ({
       x: r() * 720, y: r() * 1280, s: 1.4 + r() * 2.2, a: 0.18 + r() * 0.5,
@@ -38,8 +40,9 @@ export class Overlay {
   draw(src, t) {
     const x = this.x;
     x.save();
-    x.imageSmoothingEnabled = false;
-    x.drawImage(src, 0, 0, 720, 1280);
+    x.imageSmoothingEnabled = this.smooth;
+    x.drawImage(src, 0, 0, this.c.width, this.c.height);
+    x.setTransform(this.S, 0, 0, this.S, 0, 0);
     this.drawDust(t);
     this.drawHook(t);
     this.drawCaption(t);
@@ -159,7 +162,7 @@ export class Overlay {
       const pop = ease.outBack(seg(k, 0.55, 0.85));
       const img = this.mascot.render(t, k);
       const mw = 96 * pop, mh = 128 * pop;
-      x.imageSmoothingEnabled = false;
+      x.imageSmoothingEnabled = this.smooth;
       x.drawImage(img, left + w - 118 + (96 - mw) / 2, cy - 92 + (128 - mh), mw, mh);
     }
     x.restore();

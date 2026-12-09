@@ -146,11 +146,22 @@ export function makeJesus(o = {}) {
     const a = clamp01((0.97 - v.y) / 0.55) * clamp01(Math.abs(v.x) / 0.14) * 0.85;
     return [['hips', 1 - a], [(v.x > 0 ? 'upLegL' : 'upLegR'), a]];
   };
+  // Seated variant (o.seated): the skirt follows both thighs out to the knees,
+  // then hangs from the knees along the shins, so it drapes over the lap
+  // instead of swinging forward as one rigid sheet.
+  const seatedW = (v) => {
+    const side = clamp01((v.x + 0.07) / 0.14);  // 0 = right leg, 1 = left leg
+    const top = clamp01((0.99 - v.y) / 0.16);   // waist -> thigh
+    const shin = clamp01((0.58 - v.y) / 0.1);   // above -> below the knee
+    const th = top * (1 - shin), sh = top * shin;
+    return [['hips', 1 - top], ['upLegL', th * side], ['upLegR', th * (1 - side)], ['legL', sh * side], ['legR', sh * (1 - side)]];
+  };
+  const skirtWeights = o.seated ? seatedW : skirtW;
   const skirt = [[1.04, 0.158, 0.112], [0.95, 0.19, 0.13], [0.8, 0.214, 0.146], [0.6, 0.234, 0.16], [0.4, 0.25, 0.168], [0.22, 0.262, 0.176], [0.1, 0.27, 0.182]];
   B.loft(skirt.map(([y, rx, rz], i) => ({
-    p: [0, y, 0.004], r: [rx, rz], w: skirtW,
+    p: [0, y, 0.004], r: [rx, rz], w: skirtWeights,
     shape: (th) => 1 + lerp(0.012, 0.065, i / (skirt.length - 1)) * Math.sin(7 * th + 1.3 + i * 0.25),
-  })).concat([{ p: [0, 0.125, 0.004], r: [0.25, 0.168], w: skirtW, color: C.robeShade }]), { n: 16, color: C.robe });
+  })).concat([{ p: [0, 0.125, 0.004], r: [0.25, 0.168], w: skirtWeights, color: C.robeShade }]), { n: 16, color: C.robe });
 
   // ---- legs (under the robe) + feet in sandals
   for (const [s, sx] of [['L', 1], ['R', -1]]) {

@@ -1,4 +1,5 @@
-// Post pass at the internal 360x640 resolution:
+// Post pass at the internal render resolution (scene -> render target -> this):
+// tone mapping (when the renderer has it on) is applied here, after the grade.
 // grade (contrast/saturation), edge-desaturating vignette, fine grain.
 // The 2x nearest-neighbour upscale happens in the overlay compositor.
 import * as THREE from 'three';
@@ -7,7 +8,7 @@ export class Post {
   constructor(renderer, w, h, o = {}) {
     this.renderer = renderer;
     const type = o.float === false ? THREE.UnsignedByteType : THREE.HalfFloatType;
-    this.rt = new THREE.WebGLRenderTarget(w, h, { type, depthBuffer: true, samples: 0 });
+    this.rt = new THREE.WebGLRenderTarget(w, h, { type, depthBuffer: true, samples: o.msaa || 0 });
     this.rt.texture.minFilter = this.rt.texture.magFilter = THREE.NearestFilter;
     this.uniforms = {
       tScene: { value: this.rt.texture },
@@ -47,6 +48,7 @@ export class Post {
           c += g * uGrain * (0.4 + l);
           c *= 1.0 - uFade;
           gl_FragColor = vec4(c, 1.0);
+          #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`,
     });
