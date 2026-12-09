@@ -104,9 +104,11 @@ export class Builder {
     const segs = o.arc ? n : n;
     for (let i = 0; i < rings.length - 1; i++) {
       const A = rings[i].ring, B = rings[i + 1].ring;
-      const color = rings[i].st.color ?? o.color;
+      const ringColor = rings[i].st.color ?? o.color;
       for (let k = 0; k < segs; k++) {
         const k1 = o.arc ? k + 1 : (k + 1) % n;
+        // optional per-face override (stripes, checks, cuffs): colorAt(ringIndex, segment)
+        const color = (o.colorAt && o.colorAt(i, k)) || ringColor;
         // alternate the diagonal for a woven triangular look
         if ((i + k) % 2 === 0) { this.tri(A[k], A[k1], B[k1], color, o.jitter); this.tri(A[k], B[k1], B[k], color, o.jitter); }
         else { this.tri(A[k], A[k1], B[k], color, o.jitter); this.tri(A[k1], B[k1], B[k], color, o.jitter); }
@@ -121,9 +123,36 @@ export class Builder {
     return this;
   }
 
+  /**
+   * Faceted surface between explicit vertex rows (hair shells, hoods, beanies).
+   * rows: [[{v:[x,y,z], w}, ...], ...] all the same length.
+   * opts: { color, colorAt(i,k), closed (join last column to first), capEnd (fan to centroid + capLift), jitter }
+   */
+  grid(rows, o = {}) {
+    const R = rows.map((row) => row.map((q) => ({ v: V(q.v), w: q.w })));
+    const m = R[0].length; const cols = o.closed ? m : m - 1;
+    for (let i = 0; i < R.length - 1; i++) {
+      const A = R[i], Bq = R[i + 1];
+      for (let k = 0; k < cols; k++) {
+        const k1 = (k + 1) % m;
+        const color = (o.colorAt && o.colorAt(i, k)) || o.color;
+        if ((i + k) % 2 === 0) { this.tri(A[k], A[k1], Bq[k1], color, o.jitter); this.tri(A[k], Bq[k1], Bq[k], color, o.jitter); }
+        else { this.tri(A[k], A[k1], Bq[k], color, o.jitter); this.tri(A[k1], Bq[k1], Bq[k], color, o.jitter); }
+      }
+    }
+    if (o.capEnd) {
+      const L = R.at(-1); const c = new THREE.Vector3();
+      L.forEach((q) => c.add(q.v)); c.multiplyScalar(1 / L.length);
+      if (o.capLift) c.add(V(o.capLift));
+      const tip = { v: c, w: L[0].w };
+      for (let k = 0; k < cols; k++) this.tri(L[k], L[(k + 1) % m], tip, o.capColor || o.color, o.jitter);
+    }
+    return this;
+  }
+
   // flat band along a path (sashes, straps, belts). pts: [{p, nrm, w}]
   ribbon(pts, width, color, o = {}) {
-    const P = pts.map((q) => ({ p: V(q.p), nrm: V(q.nrm).normalize(), w: q.w }));
+    const P = pts.map((q) => ({ p: V(q.p), nrm: V(q.nrm).normalize(), w: q.w, width: q.width }));
     const L = [], Rr = [];
     P.forEach((q, i) => {
       const a = P[Math.max(0, i - 1)].p, b = P[Math.min(P.length - 1, i + 1)].p;
