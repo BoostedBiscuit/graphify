@@ -72,6 +72,26 @@ Voices (ElevenLabs, settings in `engine/voices.js`):
 The user wrote the pause marks in every character's lines. Total runtime is about 61 s, including the 10 s
 verse card. The music is added by the user afterwards, so the video has no music bed.
 
+## Sound effects
+The user asked for sound effects. They come from the Epidemic Sound catalog through the Higgsfield
+connector, the user's choice, because the ElevenLabs key here only has permission for voices.
+`sfx.js` lists each sound with its catalog id, which piece of it plays and when. `tools/sfx.mjs` mixes
+the sounds under the dialogue. The sound files themselves stay in `out/just-clay/sfx/` and are not
+committed. Higgsfield's terms say every new video, and every new version of a mix delivered to the
+user, needs fresh downloads.
+
+- **Ambience:** afternoon birds and a light wind. These crossfade into evening crickets as the sky
+  turns to dusk. Both are turned down while anyone speaks, and both fade out before the verse card,
+  so the worship music starts clean.
+- **Spot effects:** each one is timed from the animation.
+  - the Neighbor's footsteps on the cobbles, and her heavy sit;
+  - the sparrow's song, its wings when it flies to the wall, and the lamb's hooves;
+  - the lamb's baa after "...everyone loves the lamb.";
+  - soft clay touches when Clay covers his crack, when Jesus touches the thumbprint and when Jesus's
+    hand rests on Clay's shoulder;
+  - a gentle angelic swell as the crack lights up, peaking in Clay's pause after "Me... too."
+- **Levels:** the dialogue stays at -16 LUFS. The effects together measure about -34 LUFS.
+
 ## Notes and things to decide
 1. **Clay's name.** It is still a placeholder. No line uses it, so this doesn't block anything.
 2. **Bible translation (decided: KJV).** The KJV is public domain in most countries. As far as I know, it is
@@ -88,4 +108,6 @@ verse card. The music is added by the user afterwards, so the video has no music
    "that's how the light gets in."
 6. **Voices (decided).** Jesus uses the user's chosen voice, Clay uses sample 1 and the Neighbor uses sample 3.
 7. **Music (added by the user).** The worship music is added afterwards. The verse card stays up for about
-   10 seconds, and the video ships with dialogue only.
+   10 seconds, and the video ships with dialogue and sound effects only.
+8. **Sound effects licence.** These are Epidemic Sound effects downloaded through Higgsfield. Check
+   Higgsfield's terms for what they allow on the platforms where the video is posted.
