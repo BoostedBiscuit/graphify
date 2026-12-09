@@ -1,0 +1,73 @@
+// Browser runtime. Loads an episode module + optional timing.json, builds the
+// world and exposes a deterministic window.renderFrame(t) -> PNG data URL.
+import * as THREE from 'three';
+import * as kit from './kit.js';
+import * as chars from './characters.js';
+import { schedule, beatAt, lineAt, talkEnergy } from './timeline.js';
+import { Post } from './post.js';
+import { Overlay, loadFonts } from './overlay.js';
+
+const W = 360, H = 640; // internal render resolution (upscaled 2x, nearest)
+const qs = new URLSearchParams(location.search);
+
+async function boot() {
+  await loadFonts();
+  const ep = await import(qs.get('ep'));
+  let timing = {};
+  if (qs.get('timing')) {
+    const r = await fetch(qs.get('timing'));
+    if (r.ok) timing = await r.json();
+  }
+  const sched = schedule(ep.script, timing);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 2500);
+  const world = ep.build({ THREE, kit, chars, camera, sched });
+  const post = new Post(renderer, W, H, ep.script.post || {});
+
+  // mascot for the follow pill (own tiny renderer, transparent background)
+  let mascot = null;
+  if (ep.script.follow && world.mascot) {
+    const mr = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+    mr.setPixelRatio(1); mr.setSize(48, 64, false); mr.outputColorSpace = THREE.SRGBColorSpace;
+    const ms = new THREE.Scene();
+    ms.add(new THREE.HemisphereLight('#dfeeff', '#6d5c48', 1.4));
+    const dl = new THREE.DirectionalLight('#fff1dc', 2.2); dl.position.set(-2, 3, 4); ms.add(dl);
+    const m = world.mascot(); ms.add(m.root);
+    const mc = new THREE.PerspectiveCamera(30, 48 / 64, 0.1, 50);
+    mc.position.set(0, 1.25, 5.2); mc.lookAt(0, 1.05, 0);
+    mascot = { canvas: mr.domElement, render: (t, k) => { m.update(t, k); mr.render(ms, mc); return mr.domElement; } };
+  }
+
+  const out = document.getElementById('out');
+  const overlay = new Overlay(out, ep.script, sched, { mascot });
+
+  const ctxAt = (t) => {
+    const beat = beatAt(sched, t);
+    const local = t - beat.start;
+    return {
+      t, beat, local, u: kit.clamp01(local / beat.dur), sched,
+      line: lineAt(sched, t),
+      talk: (who) => talkEnergy(sched, who, t),
+    };
+  };
+
+  window.renderFrame = (t) => {
+    const ctx = ctxAt(t);
+    world.update(ctx);
+    kit.updateAll(world.scene, t, camera);
+    post.render(world.scene, camera, t);
+    overlay.draw(renderer.domElement, t);
+    return out.toDataURL('image/png');
+  };
+  window.__meta = { total: sched.total, fps: ep.script.fps || 30, sched: JSON.parse(JSON.stringify(sched)) };
+  window.__ready = true;
+}
+
+boot().catch((e) => { window.__error = String(e && e.stack || e); console.error(e); });
