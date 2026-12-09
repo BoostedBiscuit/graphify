@@ -3,7 +3,7 @@
 // Jesus's lines carry pause marks (commas, ellipses, line breaks), in the user's
 // own wording. Clay's spoken lines are also the user's wording: frustrated and
 // raised at first (v3 emotion cues in brackets), then soft, then hopeful.
-// The Neighbor reads a plain sentence.
+// The Neighbor's spoken line is the user's wording too.
 
 export const script = {
   title: 'Just Clay',
@@ -37,7 +37,7 @@ export const script = {
     { shot: 'jesusLow', lines: [{ who: 'JESUS', text: 'I shaped you with My own hands. On purpose.', say: 'I shaped you  with My own hands.\nOn... purpose' }], tail: 0.2 },
     { shot: 'clayDoubt', lines: [{ who: 'CLAY', text: 'Then why the crack, Jesus?', say: '[shouting] Then why the crack Jesus?!' }] },
     { shot: 'jesusNod', pre: 0.85, lines: [{ who: 'JESUS', text: 'Look again.', say: 'Look again' }], minDur: 1.9 },
-    { shot: 'neighborSits', pre: 1.0, lines: [{ who: 'NEIGHBOR', text: "Some days I feel like I'm falling apart." }] },
+    { shot: 'neighborSits', pre: 1.0, lines: [{ who: 'NEIGHBOR', text: "Some days I feel like... I'm falling apart.", say: "Some days I feel like... I-i'm falling apart." }] },
     { shot: 'clayGlow', lines: [{ who: 'CLAY', text: 'Me... too.', say: '[softly] [sighs] Me... too.' }], minDur: 2.2 },
     { shot: 'jesusWarm', pre: 0.85, lines: [{ who: 'JESUS', text: "That's what the crack is for.", say: "That's what the crack… is for." }] },
     { shot: 'glowFaces', lines: [{ who: 'JESUS', text: 'The light was always Mine. And the crack just lets her see it.', say: 'The light was always Mine... And the crack… just lets her see it.' }] },
