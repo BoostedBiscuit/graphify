@@ -45,7 +45,7 @@ Lines marked **(new)** were added in this version. Jesus now has 8 lines (he had
 | 11 | The twist | The light turns to dusk. The Neighbor sits down heavily on the wall next to them, takes off her glasses and rubs her eyes. | **NEIGHBOR:** "Some days I feel like I'm falling apart." |
 | 12 | Clay's glow | Clay looks at her, then slowly lowers the hand from the crack. The crack starts to glow warm gold and lights her face. | **CLAY:** "...Me too." |
 | 13 | Jesus, warm | Jesus smiles, watching the glow. | **JESUS:** "That's what the crack is for." |
-| 14 | Faces in the glow | The Neighbor looks up and smiles a little. The Sparrow hops down beside Clay and the Lamb settles at Clay's feet. | **JESUS (new):** "The light was always Mine. The crack just lets her see it." |
+| 14 | Faces in the glow | The Neighbor looks up and smiles a little. The Sparrow hops down beside Clay and the Lamb settles at Clay's feet. | **JESUS (new):** "The light was always Mine. And the crack just lets her see it." |
 | 15 | Clay close-up | Clay sits up straighter, hand down, glow steady. *Happy.* | **CLAY:** "Then I'll stop hiding it." |
 | 16 | Final wide | Dusk. They all sit together on the wall in the glow. Jesus puts a hand on Clay's shoulder. The verse card fades in. | **JESUS (new):** "You were never just clay. You're Mine." |
 

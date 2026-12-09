@@ -1,7 +1,7 @@
 // Voice an episode's lines with ElevenLabs and measure them for the scheduler.
 //
 //   node tools/tts.mjs --ep episodes/just-clay/script.js [--out out/just-clay]
-//                      [--only JESUS[,CLAY]] [--dry] [--force] [--preview]
+//                      [--only JESUS[,CLAY]] [--redo b05l0,b06l0] [--dry] [--force] [--preview]
 //
 // For each line it reads `say` (falls back to `text`), uses the speaker's voice
 // and settings from engine/voices.js (a line may override `stability`), and writes:
@@ -9,7 +9,8 @@
 //   <out>/voice/<lineId>.wav   the same, with leading/trailing silence trimmed
 //   <out>/timing.json          { lines: { <lineId>: { dur, env, envRate, who, file } } }
 // Lines are cached by a hash of voice + settings + spoken text, so a re-run only
-// pays for lines that changed. --dry prints what would be sent without calling
+// pays for lines that changed; --redo re-records the listed lines anyway (a new
+// take of the same text), --force re-records everything. --dry prints what would be sent without calling
 // the API. --preview also writes <out>/preview-<WHO>.mp3 per speaker (lines in
 // order with short gaps) for listening.
 //
@@ -27,7 +28,7 @@ import { lineId, schedule } from '../engine/timeline.js';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf('--' + k); return i < 0 ? undefined : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
-if (!opt('ep')) { console.error('usage: tts.mjs --ep episodes/<name>/script.js [--out out/<name>] [--only WHO] [--dry] [--force] [--preview]'); process.exit(1); }
+if (!opt('ep')) { console.error('usage: tts.mjs --ep episodes/<name>/script.js [--out out/<name>] [--only WHO] [--redo IDS] [--dry] [--force] [--preview]'); process.exit(1); }
 
 const epPath = path.resolve(ROOT, opt('ep'));
 const { script } = await import(pathToFileURL(epPath).href);
@@ -37,6 +38,7 @@ const voiceDir = path.join(outDir, 'voice');
 fs.mkdirSync(voiceDir, { recursive: true });
 const only = typeof opt('only') === 'string' ? opt('only').split(',') : null;
 const dry = !!opt('dry'), force = !!opt('force');
+const redo = typeof opt('redo') === 'string' ? opt('redo').split(',') : [];
 
 const timingPath = path.join(outDir, 'timing.json');
 const timing = fs.existsSync(timingPath) ? JSON.parse(fs.readFileSync(timingPath, 'utf8')) : { lines: {} };
@@ -91,7 +93,7 @@ script.beats.forEach((beat, bi) => (beat.lines || []).forEach((ln, li) => {
   const settings = { ...v.settings, ...(ln.stability != null ? { stability: ln.stability } : {}) };
   const key = crypto.createHash('sha1').update(JSON.stringify([v.id, TTS.model, settings, say])).digest('hex').slice(0, 12);
   const mp3 = path.join(voiceDir, `${id}.mp3`), wav = path.join(voiceDir, `${id}.wav`), meta = path.join(voiceDir, `${id}.json`);
-  const cached = !force && fs.existsSync(mp3) && fs.existsSync(meta) && JSON.parse(fs.readFileSync(meta, 'utf8')).key === key;
+  const cached = !force && !redo.includes(id) && fs.existsSync(mp3) && fs.existsSync(meta) && JSON.parse(fs.readFileSync(meta, 'utf8')).key === key;
   if (dry) { rows.push([id, ln.who, '-', String(say.length), cached ? 'cached' : 'would send', say]); if (!cached) sent += say.length; return; }
   if (!cached) { speak(v.id, settings, say, mp3); sent += say.length; fs.writeFileSync(meta, JSON.stringify({ key, voice: v.id, settings, say }, null, 2)); }
   const m = measure(mp3, wav);
