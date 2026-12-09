@@ -4,8 +4,7 @@
 //
 // House rules for dialogue (from the user):
 //  - Pauses: Jesus's lines get pause marks in the spoken text (commas,
-//    ellipses (…) or line breaks). Clay gets brief ones only when he talks to
-//    Jesus. The Neighbor reads plain sentences.
+//    ellipses (…) or line breaks). Clay's pause marks are placed by the user. The Neighbor reads plain sentences.
 //    Each script line has `text` (the caption) and optionally `say` (what the
 //    voice reads, if different); `say` falls back to `text`.
 //  - Stability: higher keeps a voice calm and steady; lower adds emotion but can
@@ -25,12 +24,10 @@ export const VOICES = {
   // Clay: chosen by the user from the samples (ElevenLabs premade voice, which I
   // believe is "Chris"). Uses the expressive v3 model so he can sound frustrated
   // and raised like an excitable lead (the user liked that), with emotion cues in
-  // square brackets at the start of a line, e.g. "[frustrated] ...". v3 ignored
-  // the speed setting in our test, so he is slowed after recording instead:
-  // `tempo` stretches the audio without changing pitch, and `maxPause` shortens
-  // any pause inside a line (v3 sometimes holds an ellipsis for ~0.8 s; the user
-  // wants Clay's pauses brief). Both apply after recording and cost no credits.
-  CLAY: { id: 'iP95p4xoKVk53GoZ742B', model: 'eleven_v3', settings: { stability: 0.0, similarity_boost: 0.8 }, tempo: 0.85, maxPause: 0.3 },
+  // square brackets at the start of a line, e.g. "[frustrated] ...". Normal speed.
+  // His pauses are written into his lines by the user. (The tool still supports
+  // `tempo` and `maxPause` per voice; Clay uses neither.)
+  CLAY: { id: 'iP95p4xoKVk53GoZ742B', model: 'eleven_v3', settings: { stability: 0.0, similarity_boost: 0.8 } },
   // Neighbor: chosen by the user from the samples (premade voice, which I believe
   // is "Laura").
   NEIGHBOR: { id: 'FGY2WhTYpPnrIDTdsKH5', settings: { ...base, stability: 0.55, speed: 0.95 } },
