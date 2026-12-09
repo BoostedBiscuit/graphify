@@ -43,7 +43,7 @@ const redo = typeof opt('redo') === 'string' ? opt('redo').split(',') : [];
 const timingPath = path.join(outDir, 'timing.json');
 const timing = fs.existsSync(timingPath) ? JSON.parse(fs.readFileSync(timingPath, 'utf8')) : { lines: {} };
 
-const SR = 22050;
+const SR = 44100;
 function pcm(file) {
   const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-ac', '1', '-ar', String(SR), '-f', 's16le', '-'], { maxBuffer: 1 << 28 });
   const s = new Int16Array(raw.buffer, raw.byteOffset, raw.length >> 1);
@@ -54,23 +54,46 @@ function rmsFrames(x, win) {
   for (let i = 0; i + win <= x.length; i += win) { let e = 0; for (let k = i; k < i + win; k++) e += x[k] * x[k]; out.push(Math.sqrt(e / win)); }
   return out;
 }
-// Trim silence (10 ms frames, -40 dB below peak), keep a little air on both ends.
-function measure(mp3, wav) {
+// Clean up one recorded line, in this order:
+//  1. trim silence at both ends (10 ms frames, -40 dB below peak), keeping a little air;
+//  2. if maxPause is set, shorten any silence inside the line to at most maxPause seconds;
+//  3. if tempo < 1, slow it down without changing pitch (rubberband).
+// Then measure its length and a 30 fps mouth envelope from the final audio.
+function measure(mp3, wav, { tempo = 1, maxPause = 0 } = {}) {
   const x = pcm(mp3);
   const fr = rmsFrames(x, SR / 100);
   const peak = Math.max(...fr), th = peak * 0.01;
-  let a = fr.findIndex((v) => v > th), b = fr.length - 1 - [...fr].reverse().findIndex((v) => v > th);
-  const t0 = Math.max(0, a / 100 - 0.03), t1 = Math.min(x.length / SR, (b + 1) / 100 + 0.08);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', mp3, '-ss', t0.toFixed(3), '-to', t1.toFixed(3), '-ac', '1', '-ar', '44100', '-c:a', 'pcm_s16le', wav]);
-  // Mouth envelope at 30 fps over the trimmed part, normalised to its 90th percentile.
-  const seg = x.subarray(Math.floor(t0 * SR), Math.floor(t1 * SR));
+  const a = fr.findIndex((v) => v > th), b = fr.length - 1 - [...fr].reverse().findIndex((v) => v > th);
+  const s0 = Math.max(0, Math.round((a / 100 - 0.03) * SR)), s1 = Math.min(x.length, Math.round(((b + 1) / 100 + 0.08) * SR));
+  let keep = [[s0, s1]];
+  if (maxPause > 0) {
+    keep = []; let cur = s0;
+    for (let i = a; i <= b;) {
+      if (fr[i] > th) { i++; continue; }
+      let j = i; while (j <= b && fr[j] <= th) j++;
+      if ((j - i) / 100 > maxPause) {
+        keep.push([cur, Math.round((i / 100 + maxPause / 2) * SR)]);
+        cur = Math.round((j / 100 - maxPause / 2) * SR);
+      }
+      i = j;
+    }
+    keep.push([cur, s1]);
+  }
+  const total = keep.reduce((n, [p, q]) => n + (q - p), 0);
+  const out = new Int16Array(total); let o = 0;
+  for (const [p, q] of keep) for (let k = p; k < q; k++) out[o++] = Math.max(-32768, Math.min(32767, Math.round(x[k] * 32767)));
+  const raw = wav + '.raw'; fs.writeFileSync(raw, Buffer.from(out.buffer));
+  const af = tempo !== 1 ? ['-af', `rubberband=tempo=${tempo}`] : [];
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 's16le', '-ar', String(SR), '-ac', '1', '-i', raw, ...af, '-c:a', 'pcm_s16le', wav]);
+  fs.rmSync(raw);
+  const seg = pcm(wav);
   const env = rmsFrames(seg, Math.round(SR / 30));
   const ref = [...env].sort((p, q) => p - q)[Math.floor(env.length * 0.9)] || 1;
-  return { dur: +(t1 - t0).toFixed(3), env: env.map((v) => +Math.min(1, v / ref).toFixed(2)) };
+  return { dur: +(seg.length / SR).toFixed(3), env: env.map((v) => +Math.min(1, v / ref).toFixed(2)) };
 }
 
-function speak(voiceId, settings, text, file) {
-  const body = JSON.stringify({ text, model_id: TTS.model, voice_settings: settings });
+function speak(voiceId, model, settings, text, file) {
+  const body = JSON.stringify({ text, model_id: model, voice_settings: settings });
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=${TTS.format}`;
   const tmp = file + '.part';
   const code = execFileSync('curl', ['-sS', '-o', tmp, '-w', '%{http_code}', '-X', 'POST', url,
@@ -91,12 +114,13 @@ script.beats.forEach((beat, bi) => (beat.lines || []).forEach((ln, li) => {
   const say = ln.say ?? ln.text;
   if (!v?.id) { rows.push([id, ln.who, '-', '-', 'no voice chosen', say]); return; }
   const settings = { ...v.settings, ...(ln.stability != null ? { stability: ln.stability } : {}) };
-  const key = crypto.createHash('sha1').update(JSON.stringify([v.id, TTS.model, settings, say])).digest('hex').slice(0, 12);
+  const model = v.model || TTS.model;
+  const key = crypto.createHash('sha1').update(JSON.stringify([v.id, model, settings, say])).digest('hex').slice(0, 12);
   const mp3 = path.join(voiceDir, `${id}.mp3`), wav = path.join(voiceDir, `${id}.wav`), meta = path.join(voiceDir, `${id}.json`);
   const cached = !force && !redo.includes(id) && fs.existsSync(mp3) && fs.existsSync(meta) && JSON.parse(fs.readFileSync(meta, 'utf8')).key === key;
   if (dry) { rows.push([id, ln.who, '-', String(say.length), cached ? 'cached' : 'would send', say]); if (!cached) sent += say.length; return; }
-  if (!cached) { speak(v.id, settings, say, mp3); sent += say.length; fs.writeFileSync(meta, JSON.stringify({ key, voice: v.id, settings, say }, null, 2)); }
-  const m = measure(mp3, wav);
+  if (!cached) { speak(v.id, model, settings, say, mp3); sent += say.length; fs.writeFileSync(meta, JSON.stringify({ key, voice: v.id, model, settings, say }, null, 2)); }
+  const m = measure(mp3, wav, { tempo: v.tempo || 1, maxPause: v.maxPause || 0 });
   timing.lines[id] = { who: ln.who, file: `voice/${id}.wav`, dur: m.dur, envRate: 30, env: m.env };
   const words = ln.text.trim().split(/\s+/).length;
   rows.push([id, ln.who, m.dur.toFixed(2) + 's', (words / m.dur).toFixed(2) + ' w/s', cached ? 'cached' : 'new', say]);
