@@ -305,13 +305,15 @@ export function attachAt(ch, bone, mesh, pos, rot) {
 // ------------------------------------------------------------------ face
 // Shared cast face: almond eyes with a catchlight, tapered brows, small mouth,
 // low-poly ears. Expressions move brows, squash eyes and reshape the mouth.
+// Creature options: ears:false, mouth:false, onSet(state) to drive beaks/ears.
 export function addHumanFace(ch, ctx, o = {}) {
   const { P } = ctx; const hh = P.hh; const head = ch.bones.head;
   const hp = ctx.skel.joints.head.pos;
   const eyeRow = ctx.headAt(o.eyeU ?? 0.5);
   const es = P.eye;
   const ex = (0.112 + 0.024 * es) * hh * (o.spread ?? 1), ey = eyeRow.y;
-  const ez = eyeRow.z + eyeRow.rz * Math.sqrt(1 - (ex / eyeRow.rx) ** 2) - 0.004 * hh;
+  const eTh = Math.acos(Math.min(0.99, ex / eyeRow.rx));
+  const ez = (ctx.headPoint ? ctx.headPoint(o.eyeU ?? 0.5, eTh, 0)[2] : eyeRow.z + eyeRow.rz * Math.sin(eTh)) - 0.004 * hh;
   const eyeMat = new THREE.MeshBasicMaterial({ color: o.eye || '#1c1310' });
   const hiMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
   const browMat = new THREE.MeshStandardMaterial({ color: o.brow || '#2a1a10', flatShading: true, roughness: 0.9 });
@@ -330,10 +332,12 @@ export function addHumanFace(ch, ctx, o = {}) {
     const brow = at(new THREE.Mesh(bg, browMat), sx * ex, ey + 0.088 * hh, ez + 0.006 * hh);
     brow.rotation.y = sx * 0.42; brow.scale.z = 0.6;
     parts.eyes[S] = e; parts.hi[S] = h; parts.brows[S] = brow;
-    // ear
+    // ear (creatures bring their own)
     const er = ctx.headAt(0.47);
-    const ear = at(new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), skinMat), sx * (er.rx + 0.004 * hh), er.y, er.z - 0.04 * hh);
-    ear.scale.set(0.03 * hh, 0.11 * hh, 0.065 * hh); ear.rotation.y = -sx * 0.25;
+    if (o.ears !== false) {
+      const ear = at(new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), skinMat), sx * (er.rx + 0.004 * hh), er.y, er.z - 0.04 * hh);
+      ear.scale.set(0.03 * hh, 0.11 * hh, 0.065 * hh); ear.rotation.y = -sx * 0.25;
+    }
     if (o.blush) {
       const cr = ctx.headAt(0.33);
       const th = Math.acos(Math.min(0.99, (0.19 * hh) / cr.rx));
@@ -357,8 +361,8 @@ export function addHumanFace(ch, ctx, o = {}) {
   for (let i = 0; i < MN; i++) { const a = i * 2; mIdx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
   mGeo.setIndex(mIdx);
   const mouth = new THREE.Mesh(mGeo, new THREE.MeshBasicMaterial({ color: o.lip || '#5a2418', side: THREE.DoubleSide }));
-  mouth.frustumCulled = false; mouth.position.set(-hp[0], -hp[1], -hp[2]); head.add(mouth);
-  parts.mouth = mouth;
+  mouth.frustumCulled = false; mouth.position.set(-hp[0], -hp[1], -hp[2]);
+  if (o.mouth !== false) { head.add(mouth); parts.mouth = mouth; }
   const shapeMouth = (smile, open) => {
     const pos = mGeo.attributes.position;
     for (let i = 0; i <= MN; i++) {
@@ -390,6 +394,7 @@ export function addHumanFace(ch, ctx, o = {}) {
         parts.brows[S].rotation.z = -sx * ang;
       }
       shapeMouth(smile, Math.max(mo, talk));
+      if (o.onSet) o.onSet({ expr, blink, talk, smile, open: Math.max(mo, talk) });
     },
   };
   ch.face.set({});
