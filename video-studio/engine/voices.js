@@ -17,10 +17,11 @@ export const TTS = { model: 'eleven_multilingual_v2', format: 'mp3_44100_128' };
 const base = { similarity_boost: 0.8, style: 0, use_speaker_boost: true };
 
 export const VOICES = {
-  // Jesus: voice chosen by the user. At its default settings it speaks fast
-  // (about 3.6 words/s in our test), so it is slowed down and kept steady to
-  // sound calm, deep and measured (about 2.7 words/s, pitch around 84 Hz).
-  JESUS: { id: 'dt1IPZLz9sUleSHMaPp9', settings: { ...base, stability: 0.75, speed: 0.8 } },
+  // Jesus: voice chosen by the user, used exactly as it is: no voice_settings
+  // are sent, so ElevenLabs uses the voice's own saved settings and speed. (Our
+  // earlier slower, steadier settings made it sound too deep and dramatic.)
+  // His pauses come from the user's punctuation.
+  JESUS: { id: 'dt1IPZLz9sUleSHMaPp9' },
   // Clay: chosen by the user from the samples (ElevenLabs premade voice, which I
   // believe is "Chris"). Uses the expressive v3 model so he can sound frustrated
   // and raised like an excitable lead (the user liked that), with emotion cues in

@@ -93,7 +93,8 @@ function measure(mp3, wav, { tempo = 1, maxPause = 0 } = {}) {
 }
 
 function speak(voiceId, model, settings, text, file) {
-  const body = JSON.stringify({ text, model_id: model, voice_settings: settings });
+  // No settings: let ElevenLabs use the voice's own saved settings.
+  const body = JSON.stringify({ text, model_id: model, ...(Object.keys(settings).length ? { voice_settings: settings } : {}) });
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=${TTS.format}`;
   const tmp = file + '.part';
   const code = execFileSync('curl', ['-sS', '-o', tmp, '-w', '%{http_code}', '-X', 'POST', url,
