@@ -24,8 +24,10 @@ const ep = opt('ep');
 if (!ep) { console.error('usage: quotes.mjs --ep episodes/<name>/episode.js [--out out/<name>/quotes]'); process.exit(1); }
 const name = path.basename(path.dirname(ep));
 const outDir = path.resolve(opt('out') || `out/${name}/quotes`);
-const { original = [], verses = [] } = await import(pathToFileURL(path.resolve(path.dirname(ep), 'quotes.js')).href);
-const BACKS = [56.0, 45.2]; // dusk wide with the whole cast; Clay's glowing close-up
+const { original = [], verses = [], backs } = await import(pathToFileURL(path.resolve(path.dirname(ep), 'quotes.js')).href);
+// the two moments of the episode blurred behind the cards: quotes.js `backs`, or
+// episode 1's dusk wide with the whole cast and Clay's glowing close-up
+const BACKS = backs || [56.0, 45.2];
 const items = [
   ...original.map((q, i) => ({ ...q, file: `q${String(i + 1).padStart(2, '0')}-${q.id}`, kind: 'original', back: i % 2 })),
   ...verses.map((q, i) => ({ ...q, file: `v${String(i + 1).padStart(2, '0')}-${q.id}`, kind: 'verse', back: 0 })),
