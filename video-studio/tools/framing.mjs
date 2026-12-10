@@ -7,6 +7,12 @@
 // entirely (a lamb behind a barn door) is not reported: rays from the camera
 // to its on-screen points are tested against the scenery.
 //
+// Close shots: the episode may return `crop: { <shot>: 'waist' }`. In such a
+// shot the bottom edge may crop people, but no higher than the hips (waist-up
+// at most): each cropped character's hips bone must stay in frame, the sides
+// and top must not cut anyone, and no face may sit under the caption (legs
+// under it are fine there, for everyone in the shot).
+//
 //   node tools/framing.mjs --ep episodes/just-lost/episode.js \
 //        [--timing out/just-lost/timing.json] [--step 0.25] [--margin 0.01] [--from 0 --to 30]
 //        [--cam fx,fy,fz,lx,ly,lz,fov]   (try a camera in place of the shot's own)
@@ -72,8 +78,10 @@ const results = await r.page.evaluate(({ times, margin, ZONES, camTry }) => {
     }
     return n;
   };
+  const crops = w.crop || {};
   for (const t of times) {
     const shot = window.poseAt(t);
+    const waistShot = crops[shot] === 'waist';
     if (camTry) {
       cam.position.set(camTry[0], camTry[1], camTry[2]); cam.lookAt(camTry[3], camTry[4], camTry[5]);
       cam.fov = camTry[6]; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
@@ -86,6 +94,7 @@ const results = await r.page.evaluate(({ times, margin, ZONES, camTry }) => {
     for (const [name, ch] of list) {
       const root = ch.root; if (!root || !shown(root)) continue;
       let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9, inside = 0, total = 0, behind = 0;
+      let sminx = 1e9, smaxx = -1e9; // across, counting only what is above the bottom edge
       const v = new root.position.constructor();
       const onScreen = [];
       const add = () => {
@@ -95,6 +104,7 @@ const results = await r.page.evaluate(({ times, margin, ZONES, camTry }) => {
         const x = (v.x + 1) / 2, y = (1 - v.y) / 2; total++;
         if (x >= 0 && x <= 1 && y >= 0 && y <= 1) { inside++; onScreen.push(wpos); }
         minx = Math.min(minx, x); maxx = Math.max(maxx, x); miny = Math.min(miny, y); maxy = Math.max(maxy, y);
+        if (y <= 1) { sminx = Math.min(sminx, x); smaxx = Math.max(smaxx, x); }
       };
       root.traverse((o) => {
         if (!o.isMesh || !shown(o) || !o.geometry?.attributes?.position) return;
@@ -112,7 +122,26 @@ const results = await r.page.evaluate(({ times, margin, ZONES, camTry }) => {
       if (inside === 0 && (maxx < 0 || minx > 1 || maxy < 0 || miny > 1 || !total)) continue; // fully out of frame
       const box = [minx, miny, maxx, maxy].map((n) => +n.toFixed(3));
       const tags = [];
-      if (behind || minx < margin || maxx > 1 - margin || miny < margin || maxy > 1 - margin) {
+      // screen height of a bone (hips, neck), if the character has one
+      const boneY = (b) => { const bone = ch.bones?.[b]; if (!bone) return null; bone.getWorldPosition(v); v.project(cam); return (1 - v.y) / 2; };
+      // in a close shot, a part the bottom edge already hides (a stride below the
+      // frame) is not a side cut: only what is above the bottom edge counts across
+      const sideCut = behind || miny < margin || (waistShot ? sminx < margin || smaxx > 1 - margin : minx < margin || maxx > 1 - margin);
+      const bottomCut = maxy > 1 - margin;
+      let waistCrop = false;
+      if (waistShot && bottomCut && !sideCut) {
+        const hy = boneY('hips');
+        waistCrop = hy !== null && hy < 1 - margin; // cropped below the hips: allowed in a close shot
+      }
+      if (waistCrop) {
+        const ny = boneY('neck');
+        if (caption && ny !== null && ny > ZONES.captionTop - 0.02) tags.push('CAPTION');
+        if (card && miny < ZONES.cardBottom) tags.push('CARD');
+        if (hook && miny < ZONES.hook[1] && miny > ZONES.hook[0] - 0.12) tags.push('HOOK');
+        row.issues.push({ name, box, tags, h: +(maxy - miny).toFixed(3), waist: true });
+        continue;
+      }
+      if (sideCut || bottomCut) {
         // cut by the edge, but is any of it actually seen?
         occ ??= occluders();
         const k = Math.max(1, Math.floor(onScreen.length / 64));
@@ -120,7 +149,12 @@ const results = await r.page.evaluate(({ times, margin, ZONES, camTry }) => {
         if (!pts.length || seen(pts, occ) === 0) continue; // hidden by the set: not on screen at all
         tags.push('CUT');
       }
-      if (caption && maxy > ZONES.captionTop && maxy <= 1) tags.push('CAPTION');
+      if (caption) {
+        // full shots: feet above the caption. Close shots: legs under it are fine,
+        // a face is not (the neck, or for a figure with no neck bone its top)
+        const ny = waistShot ? boneY('neck') : null;
+        if (waistShot ? (ny ?? miny) > ZONES.captionTop - 0.02 : maxy > ZONES.captionTop && maxy <= 1) tags.push('CAPTION');
+      }
       if (hook && miny < ZONES.hook[1] && miny > ZONES.hook[0] - 0.12) tags.push('HOOK');
       if (card && miny < ZONES.cardBottom) tags.push('CARD');
       row.issues.push({ name, box, tags, h: +(maxy - miny).toFixed(3) });
@@ -142,10 +176,10 @@ for (const [shot, rows] of byShot) {
   const seen = new Map();
   const probs = [];
   for (const row of rows) for (const c of row.issues) {
-    const s = seen.get(c.name) || { min: 9, max: 0 }; s.min = Math.min(s.min, c.h); s.max = Math.max(s.max, c.h); seen.set(c.name, s);
+    const s = seen.get(c.name) || { min: 9, max: 0, waist: false }; s.min = Math.min(s.min, c.h); s.max = Math.max(s.max, c.h); s.waist ||= !!c.waist; seen.set(c.name, s);
     for (const tag of c.tags) probs.push(`${tag} ${c.name} t=${row.t} box=${c.box.join(',')}`);
   }
-  const who = [...seen].map(([n, s]) => `${n}(${s.min.toFixed(2)}-${s.max.toFixed(2)})`).join(' ');
+  const who = [...seen].map(([n, s]) => `${n}(${s.waist ? 'waist-up ' : ''}${s.min.toFixed(2)}-${s.max.toFixed(2)})`).join(' ');
   console.log(`${shot.padEnd(14)} ${rows[0].t.toFixed(1)}-${rows.at(-1).t.toFixed(1)}s  ${who}`);
   const uniq = [...new Set(probs.map((p) => p.split(' t=')[0]))];
   for (const u of uniq) {

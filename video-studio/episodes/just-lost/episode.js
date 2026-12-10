@@ -74,7 +74,9 @@ export function build({ kit, chars, camera, sched, renderer }) {
 
   // ------------------------------------------------------------------ places
   // the yard at dusk: Clay on the wall, Jesus by it, the Neighbor at the barn door
-  const Y = { clay: [0.55, -0.02], clayStand: [0.85, 0.85], jesus: [1.55, 0.6], nb: [-1.05, -0.2], nb2: [-0.6, 0.2] };
+  // (Clay stands 1.4 m from Jesus, so each can be shot alone; the Neighbor goes
+  // back to the doorway while he talks, so she is not hidden behind him)
+  const Y = { clay: [0.55, -0.02], clayStand: [0.25, 1.15], jesus: [1.55, 0.6], nb: [-1.05, -0.2], nb2: [-0.6, 0.2], nbDoor: [-2.35, -0.75] };
   const SIT_CLAY = sitPose(clay, SEAT);
   const SIT_JESUS = sitPose(jesus, SEAT);
   // the three she counts: "seven" (middle left), "eight" (middle), "nine" (front right)
@@ -94,31 +96,35 @@ export function build({ kit, chars, camera, sched, renderer }) {
   const END = { lamb: [NEST[0], NEST[1] + 0.1], nb: [NEST[0] + 0.05, NEST[1] - 0.6], clay: [0.55, -0.02], jesus: [1.22, -0.02] };
 
   // ------------------------------------------------------------------ shots
-  // every shot is wide enough for whole figures; the hook title covers the top
-  // ~40% of the first two shots, the captions the band at ~75-84% of the height
+  // Two kinds of shot, cut between for variety (found with tools/frameshot.mjs,
+  // checked with tools/framing.mjs):
+  //   full:  everyone on screen whole, head to feet, feet above the captions
+  //   waist: closer, waist-up at most: the bottom edge crops below the hips,
+  //          nobody is cut by the sides or the top (the shots in CROP)
+  // The hook title covers ~14-40% of the height in the first two shots.
   const SHOTS = {
     count: { from: [-1.55, 2.2, 6.6], look: [-2.45, 0.95, -1.4], fov: 52, push: 0.04 },
-    nine: { from: [1.3, 1.9, 7.6], look: [0.9, 1.3, -0.2], fov: 52, push: 0.03 },
-    jesusLantern: { from: [-0.3, 1.25, 5.2], look: [1.15, 0.75, 0.2], fov: 46, push: 0.04 },
-    clayWorried: { from: [-0.9, 1.25, 4.9], look: [1.1, 0.6, 0.55], fov: 44, push: 0.04 },
-    clayGroup: { from: [4.4, 1.75, 6.6], look: [-1.0, 0.75, -0.6], fov: 52, push: 0.03 },
-    jesusClose: { from: [-0.5, 1.3, 5.0], look: [1.25, 0.65, 0.55], fov: 44, push: 0.04 },
+    nine: { from: [1.53, 1.38, -2.31], look: [-0.59, 1.65, 0.04], fov: 40, push: 0.03 },
+    jesusLantern: { from: [0.19, 1.45, 1.93], look: [1.39, 1.36, 0.69], fov: 40, push: 0.03 },
+    clayWorried: { from: [2.27, 1.0, 2.23], look: [0.37, 1.02, 1.09], fov: 40, push: 0.03 },
+    clayGroup: { from: [2.2, 1.45, 3.44], look: [-0.56, 0.22, 0.33], fov: 44, push: 0.02 },
+    jesusClose: { from: [0.46, 1.45, 2.03], look: [1.39, 1.41, 0.76], fov: 40, push: 0.04 },
     // from the west end of the path: Jesus walks toward us, Clay calls after Him
-    gate: { from: [-8.2, 1.45, 3.6], look: [-1.0, 0.8, 0.7], fov: 46, push: 0.03 },
-    fieldNight: { from: [-11.8, 1.7, 3.5], look: [-15.35, 0.75, -1.0], fov: 50, push: 0.04 },
-    thorns: { from: [-14.4, 1.6, 3.4], look: [-17.2, 0.55, -1.3], fov: 48, push: 0.04 },
-    jesusKneels: { from: [-17.1, 1.35, 3.6], look: [-17.35, 0.5, -1.4], fov: 48, push: 0.08 },
-    clayPuzzled: { from: [-20.1, 1.4, 2.6], look: [-17.45, 0.55, -1.25], fov: 50, push: 0.05 },
-    carry: { from: [-14.0, 1.6, 2.4], look: [-17.1, 0.62, -1.45], lookTo: [-17.1, 0.72, -1.45], push: 0.05, fov: 48, ease: (x) => ease.inOut(Math.min(1, x / 0.5)) },
+    gate: { from: [-6.77, 1.44, 3.31], look: [-1.14, 0.23, 0.55], fov: 44, push: 0.03 },
+    fieldNight: { from: [-11.05, 1.61, 5.47], look: [-15.71, 0.21, -1.33], fov: 44, push: 0.04 },
+    thorns: { from: [-14.83, 1.49, 2.69], look: [-17.0, 0.5, -1.32], fov: 44, push: 0.04 },
+    jesusKneels: { from: [-17.48, 1.26, 2.13], look: [-17.68, 0.27, -1.66], fov: 42, push: 0.06 },
+    clayPuzzled: { from: [-20.45, 1.36, 3.2], look: [-17.36, 0.18, -1.36], fov: 44, push: 0.05 },
+    carry: { from: [-14.61, 1.44, 1.97], look: [-17.29, 0.47, -1.39], fov: 44, push: 0.04 },
     // walkHome .. twoShotWalk follow the walkers: computed in shotFor()
-    home: { from: [-2.25, 1.6, 6.8], look: [-2.1, 0.85, -0.6], fov: 54, push: 0.03 },
-    final: { from: [-1.0, 1.4, 5.6], look: [-2.4, 0.8, 0.0], fov: 52, push: 0.03 },
+    home: { from: [0.18, 1.53, 5.31], look: [-1.98, 0.49, 0.61], fov: 46, push: 0.03 },
+    final: { from: [-2.8, 1.3, 2.73], look: [-1.5, 1.16, 0.42], fov: 40, push: 0.03 },
     settle: { from: [-2.4, 1.55, 3.2], look: [-2.85, 0.3, -2.4], fov: 56, push: 0.06 },
-    goodnight: { from: [2.0, 1.6, 7.6], look: [-0.95, 0.85, -0.2], fov: 54, push: 0.03 },
-    stars: { from: [1.7, 1.1, 6.4], look: [1.7, 1.45, 0.0], fov: 52, push: 0.03 },
+    stars: { from: [0.91, 1.07, 4.12], look: [0.96, 0.37, 0.22], fov: 44, push: 0.03 },
     // pulls back and up: they stay whole in the lower half, the verse and the quote sit in the sky
     sky: { from: [0.75, 1.2, 6.3], to: [0.45, 1.5, 8.6], look: [0.75, 1.45, 0.0], lookTo: [0.45, 2.6, 0.0], fov: 52, fovTo: 50 },
   };
+  const CROP = Object.fromEntries(['nine', 'jesusLantern', 'clayWorried', 'jesusClose', 'jesusDown', 'clayStops', 'final'].map((k) => [k, 'waist']));
 
   // ------------------------------------------------------------------ walking home
   function homeDist(t) {
@@ -136,11 +142,12 @@ export function build({ kit, chars, camera, sched, renderer }) {
     if (SHOTS[b]) return SHOTS[b];
     const { j } = homePos(t); const [x, z] = j;
     // ahead of them on Clay's side, looking back: they walk toward us
-    if (b === 'walkHome') return { from: [x + 4.2, 1.4, z + 2.9], look: [x + 0.1, 0.75, z + 0.45], fov: 46 };
-    // Clay's side, a little low: Jesus answers him, the Lamb in His arms
-    if (b === 'jesusDown') return { from: [x + 2.9, 1.05, z + 3.4], look: [x + 0.05, 0.75, z + 0.3], fov: 48 };
-    if (b === 'clayStops') return { from: [x + 3.0, 1.2, z + 3.1], look: [x + 0.05, 0.7, z + 0.45], fov: 46 };
-    if (b === 'twoShotWalk') return { from: [x + 4.2, 1.35, z + 1.7], look: [x - 0.1, 0.75, z + 0.35], fov: 46 };
+    if (b === 'walkHome') return { from: [x + 3.13, 1.35, z + 2.5], look: [x + 0.18, 0.62, z + 0.31], fov: 44 };
+    // waist-up on Jesus from Clay's eye height, the Lamb in His arms (Clay just out of frame)
+    if (b === 'jesusDown') return { from: [x + 2.14, 1.0, z + 0.85], look: [x + 0.24, 1.34, z - 0.07], fov: 40 };
+    // waist-up on Clay, at his eye height
+    if (b === 'clayStops') return { from: [x + 1.85, 1.0, z - 0.35], look: [x + 0.03, 0.99, z + 0.75], fov: 40 };
+    if (b === 'twoShotWalk') return { from: [x + 3.73, 1.3, z + 1.33], look: [x + 0.18, 0.67, z + 0.33], fov: 44 };
     return SHOTS.home;
   }
 
@@ -242,7 +249,7 @@ export function build({ kit, chars, camera, sched, renderer }) {
     const ending = beat.index > idx('final');
 
     kit.shot(camera, shotFor(beat, t), u);
-    set.setShadowFocus(...(fieldNow ? [-16.6, -1.0] : b === 'settle' ? [-2.8, -2.4] : (b === 'stars' || b === 'sky' || b === 'goodnight') ? [0.6, 0.2] : beat.index >= HOME ? [-1.8, 0.2] : [-0.4, 0.1]));
+    set.setShadowFocus(...(fieldNow ? [-16.6, -1.0] : b === 'settle' ? [-2.8, -2.4] : (b === 'stars' || b === 'sky') ? [0.6, 0.2] : beat.index >= HOME ? [-1.8, 0.2] : [-0.4, 0.1]));
     set.setDusk(night ? 2 : lerp(0.82, 1.0, seg(t, 0, B.gate.end)));
     // the barn is shut for the night once the flock is asleep
     const shut = b === 'stars' || b === 'sky';
@@ -357,15 +364,6 @@ export function build({ kit, chars, camera, sched, renderer }) {
       } else if (b === 'settle') {
         holds = null; jesus.root.visible = false; // outside, out of this shot
         place(jesus, 0.9, 1.6, 0);
-      } else if (b === 'goodnight') {
-        // walks with Clay from the barn door to the wall
-        holds = null;
-        const w = ease.inOut(seg(local, 0.6, beat.dur - 0.6));
-        const x = lerp(-1.2, 0.95, w), z = lerp(0.9, 0.62, w);
-        place(jesus, x, z, PI / 2 - 0.15 + lerp(0, -0.4, seg(local, beat.dur - 1.2, beat.dur)));
-        p = addPose(stand, walkPose((x + 1.2) / 0.6 * PI, 0.7 * Math.sin(Math.min(1, w * 1.02) * PI) ** 0.4));
-        p.head = [0.1, lerp(-0.6, -0.2, seg(local, 0.0, 1.5)), 0]; expr = 'happy';
-        if (local < 1.5) p.head[1] = -0.9; // a last look back at the barn
       } else { // stars, sky: sitting on the wall beside Clay, under the stars
         holds = null;
         place(jesus, END.jesus[0], END.jesus[1], 0);
@@ -481,14 +479,6 @@ export function build({ kit, chars, camera, sched, renderer }) {
         if (b === 'final') { p.head = [-0.15, -0.15, 0.04]; }
       } else if (b === 'settle') {
         clay.root.visible = false; place(clay, 0.4, 1.8, 0);
-      } else if (b === 'goodnight') {
-        clayHolds = true;
-        const w = ease.inOut(seg(local, 0.45, beat.dur - 0.75));
-        const x = lerp(-1.55, 0.45, w), z = lerp(1.35, 0.95, w);
-        place(clay, x, z, PI / 2 - 0.2 + lerp(0, -0.5, seg(local, beat.dur - 1.3, beat.dur)));
-        p = addPose(stand, walkPose((x + 1.55) / 0.36 * PI, 0.85 * Math.sin(Math.min(1, w * 1.02) * PI) ** 0.4));
-        p.shoulderR = [-0.35, 0, -0.12]; p.elbowR = [-0.55, 0, 0];
-        p.head = [-0.3, -0.35, 0]; expr = 'happy';
       } else { // stars, sky
         place(clay, END.clay[0], END.clay[1], 0);
         p = { ...RELAX, ...SIT_CLAY, torso: [0.05, 0, 0], shoulderL: [-0.1, 0, 0.18], shoulderR: [-0.1, 0, -0.18], elbowL: [-0.3, 0, 0], elbowR: [-0.3, 0, 0] };
@@ -519,7 +509,7 @@ export function build({ kit, chars, camera, sched, renderer }) {
     {
       const id = idle(lamb, t, { seed: 19 });
       let p = { ...RELAX }; let expr = 'sad';
-      lamb.root.visible = beat.index >= FIELD0 && !(b === 'goodnight' || b === 'stars' || b === 'sky');
+      lamb.root.visible = beat.index >= FIELD0 && !(b === 'stars' || b === 'sky');
       const SITTING = LAMB_SITTING, lambYaw = LAMB_YAW;
       if (b === 'fieldNight' || b === 'thorns') {
         place(lamb, BUSH.lamb[0], BUSH.lamb[1], lambYaw);
@@ -628,9 +618,18 @@ export function build({ kit, chars, camera, sched, renderer }) {
           p.head = [0.08, lerp(0.0, 0.85, pt), 0];
           expr = 'worried';
         } else if (b === 'gate') {
+          // back at the corner to watch Him go (she walks over while we are on Jesus)
           place(nb, Y.nb2[0], Y.nb2[1], yawTo(Y.nb2, [-3.0, 1.0]));
           p.head = [0.1, 0.3 - local * 0.1, 0]; expr = 'worried';
-        } else { place(nb, Y.nb2[0], Y.nb2[1], yawTo(Y.nb2, Y.clayStand)); p.head = [0.12, 0.1, 0]; expr = b === 'jesusClose' ? 'calm' : 'worried'; }
+        } else if (b === 'clayWorried') {
+          // hurries back to the doorway to check on the flock, then turns to Clay
+          const w = ease.inOut(seg(local, 0.3, 2.4)), turn = ease.inOut(seg(local, 2.1, 2.8));
+          const x = lerp(Y.nb2[0], Y.nbDoor[0], w), z = lerp(Y.nb2[1], Y.nbDoor[1], w);
+          place(nb, x, z, lerp(yawTo(Y.nb2, Y.nbDoor), yawTo(Y.nbDoor, Y.clayStand), turn));
+          if (local < 0.3) nb.root.rotation.y = lerp(yawTo(Y.nb2, Y.clayStand), yawTo(Y.nb2, Y.nbDoor), ease.inOut(seg(local, 0, 0.3)));
+          p = addPose(p, walkPose(Math.hypot(x - Y.nb2[0], z - Y.nb2[1]) / 0.34 * PI, 0.9 * Math.sin(w * PI)));
+          p.head = [0.1, 0, 0];
+        } else { place(nb, Y.nbDoor[0], Y.nbDoor[1], yawTo(Y.nbDoor, Y.clayStand)); p.head = [0.12, 0.1, 0]; expr = b === 'jesusClose' ? 'calm' : 'worried'; }
       } else if (b === 'home' || b === 'final') {
         // kneels with open arms, then hugs the Lamb
         p = nbHomeBase(); expr = 'joy';
@@ -656,13 +655,6 @@ export function build({ kit, chars, camera, sched, renderer }) {
         const stroke = Math.sin(local * 2.2) * 0.08 * k;
         p = mixPose(p, { ...p, shoulderR: [r.shoulderR[0] + stroke, r.shoulderR[1], r.shoulderR[2]], elbowR: r.elbowR, handR: r.handR }, k);
         expr = 'happy'; if (local > 4) expr = 'closed';
-      } else if (b === 'goodnight') {
-        // in the doorway, waving them goodnight
-        place(nb, -2.9, -0.55, 0.35);
-        const wave = ease.inOut(seg(local, 0.8, 1.3)) * (1 - ease.inOut(seg(local, 4.2, 4.8)));
-        p = { ...p, ...clasp };
-        p.shoulderR = [lerp(-0.45, -0.3, wave), 0, lerp(-0.05, -2.4, wave)]; p.elbowR = [lerp(-1.3, 0, wave), 0, lerp(0, -0.35 + Math.sin(t * 9) * 0.3, wave)];
-        p.head = [0.05, 0.45, 0.04]; expr = 'happy';
       }
       p = withIdle(p, id, 0.8);
       nb.pose(p);
@@ -710,5 +702,5 @@ export function build({ kit, chars, camera, sched, renderer }) {
     return o;
   };
 
-  return { scene, update, mascot, points, cast: { clay, jesus, nb, lamb, sparrow, flock } };
+  return { scene, update, mascot, points, cast: { clay, jesus, nb, lamb, sparrow, flock }, crop: CROP };
 }
