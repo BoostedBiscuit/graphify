@@ -202,7 +202,7 @@ export function build({ kit, chars, camera, sched, renderer }) {
           // each looks up at the Neighbor as she counts it
           const k = COUNT.indexOf(i);
           if (k >= 0) {
-            const l = lineOf('count'), at = l.start + l.dur * [0.04, 0.4, 0.74][k] - beat.start;
+            const l = lineOf('count'), at = l.start + l.dur * [0.01, 0.3, 0.62][k] - beat.start;
             const up = ease.inOut(seg(local, at - 0.1, at + 0.3));
             p.headPitch = lerp(p.headPitch, -0.15, up); p.neckUp = lerp(p.neckUp || 0, 0.15, up);
             p.headYaw = lerp(p.headYaw, lookAt(s, Y.nb), up); p.earUp = lerp(0.35, 0.8, up);
@@ -223,10 +223,10 @@ export function build({ kit, chars, camera, sched, renderer }) {
       } else {
         // the quiet ending: one by one they fold down into the straw and close their eyes
         const t0 = b === 'settle' ? beat.start : B.settle.start;
-        const lie = ease.inOut(seg(t - t0, 1.2 + i * 0.55, 2.6 + i * 0.55));
+        const lie = ease.inOut(seg(t - t0, 0.6 + i * 0.4, 2.0 + i * 0.4));
         p.lie = lie; p.headPitch = lerp(p.headPitch, 0.35, lie); p.neckUp = lerp(0, -0.25, lie); p.earUp = lerp(0.35, 0.0, lie);
         p.headYaw *= 1 - lie * 0.7;
-        const sleep = seg(t - t0, 2.8 + i * 0.55, 3.4 + i * 0.55);
+        const sleep = seg(t - t0, 2.2 + i * 0.4, 2.8 + i * 0.4);
         p.blink = Math.max(p.blink, sleep);
       }
       s.pose(p);
@@ -244,7 +244,7 @@ export function build({ kit, chars, camera, sched, renderer }) {
     kit.shot(camera, shotFor(beat, t), u);
     set.setShadowFocus(...(fieldNow ? [-16.6, -1.0] : b === 'settle' ? [-2.8, -2.4] : (b === 'stars' || b === 'sky' || b === 'goodnight') ? [0.6, 0.2] : beat.index >= HOME ? [-1.8, 0.2] : [-0.4, 0.1]));
     set.setDusk(night ? 2 : lerp(0.82, 1.0, seg(t, 0, B.gate.end)));
-    // the Neighbor shuts the barn for the night after her goodnight
+    // the barn is shut for the night once the flock is asleep
     const shut = b === 'stars' || b === 'sky';
     set.doors[0].rotation.y = shut ? 0 : -3.0; set.doors[1].rotation.y = shut ? 0 : 3.0;
     if (shut) set.barnLight.intensity = 1.2;
@@ -601,7 +601,7 @@ export function build({ kit, chars, camera, sched, renderer }) {
         if (b === 'count') {
           // points at each lamb as she counts it
           expr = 'calm';
-          const l = lineOf('count'), ts = [0.04, 0.4, 0.74].map((f) => l.start + l.dur * f - beat.start);
+          const l = lineOf('count'), ts = [0.01, 0.3, 0.62].map((f) => l.start + l.dur * f - beat.start);
           nb.pose(p); nb.root.updateMatrixWorld(true);
           let arm = { shoulderR: [...p.shoulderR], elbowR: [...p.elbowR], handR: [0, 0, 0] };
           for (let k = 0; k < 3; k++) {

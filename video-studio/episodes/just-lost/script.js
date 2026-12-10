@@ -12,10 +12,10 @@
 //
 // REVISION 2 (the user's notes): the flock sleeps in a barn; the Neighbor counts
 // nine ordinary (four-legged) lambs and the little one, our upright Lamb, is the
-// one missing. Lines 1, 2 and 5 are DRAFTS waiting for the user's approval, so
-// they are not recorded yet. The video runs exactly 2:00 (`length`): after the
-// last line comes a wordless ending (the flock settling in the barn, the night
-// sky) for the user's worship song, with the verse and then a quote card.
+// one missing. Lines 1, 2 and 5 are new; the user approved them. After the last
+// line comes a short wordless ending (the flock settling in the barn, the night
+// sky) for the user's worship song, with the verse and then a quote card. The
+// video runs its natural length (the user decided against a fixed 2:00).
 
 export const script = {
   title: 'Just Lost',
@@ -31,7 +31,6 @@ export const script = {
   // v3 honours His pause marks strongly (silences up to 1.4 s), so pauses inside
   // His lines are capped at 0.6 s when the takes are trimmed.
   voices: { JESUS: { model: 'eleven_v3', settings: { stability: 0.5, similarity_boost: 0.8 }, maxPause: 0.6 } },
-  length: 120,
   hook: { text: '"Jesus, it\'s just\none lamb..."', sub: 'turn the sound on', untilBeat: 1 },
   follow: { atBeat: 14, offset: 0.35, dur: 4.0, text: 'Follow for more' },
   // KJV (public domain in most countries). The user is asked to check the wording.
@@ -42,7 +41,7 @@ export const script = {
   // Same measured rhythm as episode 1.
   rhythm: { tail: 0.25, preLine: 0.35, turnGap: 0.3, outro: 1.2 },
   beats: [
-    // The farmyard at dusk: the Neighbor counts the flock in the barn. (DRAFT lines)
+    // The farmyard at dusk: the Neighbor counts the flock in the barn.
     { shot: 'count', pre: 0.6, lines: [{ who: 'NEIGHBOR', text: 'Seven... eight... nine...', say: '[softly] Seven... eight... nine...' }] },
     { shot: 'nine', lines: [{ who: 'NEIGHBOR', text: 'Nine? The little one was right here a minute ago.', say: '[worried] Nine?  The little one was right here... a minute ago.' }] },
     { shot: 'jesusLantern', pre: 0.7, lines: [{ who: 'JESUS', text: "Stay together. I'm going to find the little one.", say: "Stay together. I'm going to find  the little one." }] },
@@ -66,11 +65,9 @@ export const script = {
     { shot: 'home', pre: 0.9, lines: [{ who: 'JESUS', text: 'You never have to find your way back alone.', say: 'You never have to find your way back...\nalone.' }], minDur: 5.2 },
     { shot: 'final', lines: [{ who: 'JESUS', text: "Just call My name. And I'll be there.", say: "[warmly] Just call My name...\nAnd I'll be there." }], tail: 1.2 },
     // The wordless ending (for the worship song): the flock settles for the
-    // night, then the barn under the stars, with the verse and the quote.
-    // 'settle' stretches so the whole video is exactly `length` seconds.
-    { shot: 'settle', dur: 10, stretch: true },
-    { shot: 'goodnight', dur: 8 },
-    { shot: 'stars', dur: 9 },
+    // night, Jesus and Clay under the stars, then the sky with the verse and the quote.
+    { shot: 'settle', dur: 6 },
+    { shot: 'stars', dur: 5 },
     { shot: 'sky', dur: 4 },
   ],
 };
