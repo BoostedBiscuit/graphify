@@ -4,7 +4,8 @@
 //                      [--only JESUS[,CLAY]] [--redo b05l0,b06l0] [--dry] [--force] [--preview]
 //
 // For each line it reads `say` (falls back to `text`), uses the speaker's voice
-// and settings from engine/voices.js (a line may override `stability`), and writes:
+// and settings from engine/voices.js (the episode's `script.voices` may override a
+// speaker's model/settings, and a line may override `stability`), and writes:
 //   <out>/voice/<lineId>.mp3   what ElevenLabs returned
 //   <out>/voice/<lineId>.wav   the same, with leading/trailing silence trimmed
 //   <out>/timing.json          { lines: { <lineId>: { dur, env, envRate, who, file } } }
@@ -111,7 +112,8 @@ const rows = [];
 script.beats.forEach((beat, bi) => (beat.lines || []).forEach((ln, li) => {
   const id = lineId(bi, li);
   if (only && !only.includes(ln.who)) return;
-  const v = VOICES[ln.who];
+  // An episode may override a speaker's model or settings: script.voices = { WHO: { model, settings } }.
+  const v = VOICES[ln.who] && { ...VOICES[ln.who], ...(script.voices?.[ln.who] || {}) };
   const say = ln.say ?? ln.text;
   if (!v?.id) { rows.push([id, ln.who, '-', '-', 'no voice chosen', say]); return; }
   const settings = { ...v.settings, ...(ln.stability != null ? { stability: ln.stability } : {}) };

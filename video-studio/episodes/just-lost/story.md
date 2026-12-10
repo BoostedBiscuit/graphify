@@ -46,7 +46,7 @@ tall grass, moonlight, a thorn bush. Jesus carries a lantern.
 | 15 | Clay | Clay stops walking, surprised. | **CLAY:** "Even when I wander off?" |
 | 16 | Two-shot | Jesus rests a hand on Clay's shoulder and they walk on. | **JESUS:** "Especially then." |
 | 17 | The square | They reach the square. The Neighbor runs to meet them and takes the Lamb in her arms. Sparrow sings from the lamppost. | **JESUS:** "You never have to find your way back alone." |
-| 18 | Final wide | Everyone together in the lamplight. Jesus turns to Clay. The verse card fades in after the line. | **JESUS:** "Just call My name. I'm already coming." |
+| 18 | Final wide | Everyone together in the lamplight. Jesus turns to Clay. The verse card fades in after the line. | **JESUS:** "Just call My name. I'll be there." |
 
 Length: 18 lines and 111 words (Episode 1 had 100). With the silent search in the field it may run a few seconds over 60;
 if it does, the search shots can be shortened. The exact length is known only after recording.

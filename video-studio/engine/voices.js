@@ -4,7 +4,8 @@
 //
 // House rules for dialogue (from the user):
 //  - Pauses: Jesus's lines get pause marks in the spoken text (commas,
-//    ellipses (…) or line breaks). Clay's and the Neighbor's pause marks are placed by the user.
+//    ellipses (…) or line breaks). Clay's and the Neighbor's pause marks are placed by the user
+//    (in episode 2 the user asked me to place them, then edited them).
 //    Each script line has `text` (the caption) and optionally `say` (what the
 //    voice reads, if different); `say` falls back to `text`.
 //  - Stability: higher keeps a voice calm and steady; lower adds emotion but can
@@ -30,6 +31,8 @@ export const VOICES = {
   // `tempo` and `maxPause` per voice; Clay uses neither.)
   CLAY: { id: 'iP95p4xoKVk53GoZ742B', model: 'eleven_v3', settings: { stability: 0.0, similarity_boost: 0.8 } },
   // Neighbor: chosen by the user from the samples (premade voice, which I believe
-  // is "Laura"), used exactly as it is like Jesus: no settings sent.
-  NEIGHBOR: { id: 'FGY2WhTYpPnrIDTdsKH5' },
+  // is "Laura"). Episode 1 used it as-is on the default model; from episode 2 the
+  // user found that too artificial and chose the expressive v3 take (like Clay),
+  // with emotion cues in square brackets.
+  NEIGHBOR: { id: 'FGY2WhTYpPnrIDTdsKH5', model: 'eleven_v3', settings: { stability: 0.0, similarity_boost: 0.8 } },
 };
