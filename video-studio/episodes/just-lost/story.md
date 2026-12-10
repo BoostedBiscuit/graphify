@@ -1,6 +1,7 @@
-# "Just Lost": Episode 2 story (draft for review)
+# "Just Lost": Episode 2 story
 
-**Status:** dialogue final (the user's pauses and emotion cues are in `script.js`); voices recorded.
+**Status:** dialogue final (the user's pauses and emotion cues are in `script.js`); voices recorded;
+picture staged in `episode.js` (76.2 s with the 10 s verse card); sound effects in `sfx.js`; quotes in `quotes.js`.
 
 **In one sentence:** At dusk the Lamb goes missing. Clay thinks it's "just one lamb",
 but Jesus leaves everyone to search the dark field, finds it in the thorns and carries it home in His arms, and Clay learns Jesus came looking for them too.
@@ -63,7 +64,7 @@ Check the wording against a KJV text before the card is rendered.
 1. The user adds the pause marks to the dialogue; voices are recorded only after that.
 2. No new voice is needed: Clay, Jesus and the Neighbor have voices already.
 3. New to build: the night field, a lantern, a thorn bush, and Jesus carrying the Lamb in His arms.
-   (The Lamb stands upright and is about two thirds of Jesus's height, so it rides in His arms rather than across
-   His shoulders, where it would run into His halo.)
+   (The Lamb stands upright, so it rides in His arms rather than across His shoulders, where it would run into
+   His halo. In this episode the Lamb is drawn at 0.82 of its Episode 1 size, "the little one", so it fits in His arms.)
 4. Sound effect ideas: wind in the grass, crickets, an owl, a faint bleat, rustling thorns, footsteps in grass, and Sparrow singing at the end.
    Fresh downloads are needed for this video (see Episode 1, note 8).
