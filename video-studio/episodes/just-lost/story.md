@@ -4,12 +4,13 @@
 
 **In one sentence:** At dusk the Lamb goes missing. Clay thinks it's "just one lamb",
 but Jesus leaves everyone to search the dark field, finds it in the thorns and carries it home, and Clay learns Jesus came looking for them too.
+Jesus ends with the lesson: you never have to find your way back alone.
 
 **Message:** Nobody is "just one" to Jesus. He goes after the one who is lost, and He brings them home with joy, not anger.
 
 ## Cast
-- **CLAY** (main character). 5 lines. The name is never spoken.
-- **JESUS** (advisor). 6 lines.
+- **CLAY** (main character). 6 lines. The name is never spoken.
+- **JESUS** (advisor). 9 lines.
 - **NEIGHBOR** (she). 2 lines.
 - **LAMB**. No lines; bleats only. It is the one who is lost.
 - **SPARROW**. No lines; sings when they come home.
@@ -42,10 +43,13 @@ tall grass, moonlight, a thorn bush. Jesus carries a lantern.
 | 12 | Jesus smiles | Jesus lifts the Lamb onto His shoulders (Luke 15:5). | **JESUS:** "No. I'm just glad I found the little one." |
 | 13 | Walking home | The village lights ahead. Clay walks beside Jesus and looks up at Him. | **CLAY:** "Jesus, would You have come looking for me too?" |
 | 14 | Jesus | He looks down at Clay and smiles. | **JESUS:** "I already did." |
-| 15 | Final wide (no line) | They reach the square. The Neighbor runs to meet them and Sparrow sings from the lamppost. The verse card fades in. | |
+| 15 | Clay | Clay stops walking, surprised. | **CLAY:** "Even when I wander off?" |
+| 16 | Two-shot | Jesus rests a hand on Clay's shoulder and they walk on. | **JESUS:** "Especially then." |
+| 17 | The square | They reach the square. The Neighbor runs to meet them and takes the Lamb in her arms. Sparrow sings from the lamppost. | **JESUS:** "You never have to find your way back alone." |
+| 18 | Final wide | Everyone together in the lamplight. Jesus turns to Clay. The verse card fades in after the line. | **JESUS:** "Just call My name. I'm already coming." |
 
-Length: 14 lines and 88 words (Episode 1 had 100). That leaves room for the silent search in the field.
-It should land near 60 seconds; the exact length is known only after recording.
+Length: 18 lines and 111 words (Episode 1 had 100). With the silent search in the field it may run a few seconds over 60;
+if it does, the search shots can be shortened. The exact length is known only after recording.
 
 ## Closing verse card
 > "For the Son of man is come to seek and to save that which was lost."
