@@ -23,7 +23,6 @@ export const sounds = {
   owl:     { id: 'epidemic_sound:7413a929-4c93-4804-a374-63f6a7d23b37', title: 'Birds, Bird Of Prey, Tawny Owl, Song, Male, Forest Night' },
   lamb:    { id: 'epidemic_sound:f8fca222-da9d-4490-b659-2591f93703ad', title: 'Animals, Farm, Baby Sheep, Bleat' },
   grass:   { id: 'epidemic_sound:062c3450-48c6-48e1-b105-d5bbb9e3d5fc', title: 'Footsteps, Human, Grass, Dirt, Male, Leather Sole, Walk' },
-  cobble:  { id: 'epidemic_sound:e86b7962-09f9-406d-9ef4-dd8a69e32a6d', title: 'Footsteps, Human, Slippers, Cobblestone, Walk, Close' },
   rustle:  { id: 'epidemic_sound:55e3f564-c967-4583-b454-a2e34cac3fb1', title: 'Vegetation, Leaves, Branches Being Moved By People Or Animals 01' },
   sparrow: { id: 'epidemic_sound:a5b9501d-80f2-4a47-a696-c841bb1407f9', title: 'Birds, Songbird, Hedge Sparrow Song' },
   lantern: { id: 'epidemic_sound:c3542b7c-c562-4a45-9023-7a8f6febf49e', title: 'Metal, Handle, Lantern, Squeaks, Moves' },
@@ -32,22 +31,22 @@ export const sounds = {
 
 // clean single steps, picked from the recordings' envelopes: [from, len] seconds
 const GRASS = [[1.68, 0.4], [2.9, 0.4], [9.76, 0.4], [10.48, 0.4], [11.6, 0.4], [6.5, 0.4], [8.74, 0.4], [12.16, 0.4], [12.72, 0.4], [11.02, 0.4]];
-const COBBLE = [[0.94, 0.4], [4.46, 0.4], [5.5, 0.4], [7.06, 0.4], [8.6, 0.4], [9.64, 0.4], [4.98, 0.4], [0.46, 0.4]];
 
 export function cues(S) {
   const B = Object.fromEntries(S.beats.map((b) => [b.shot, b]));
   const lineIn = (shot) => S.lines.find((l) => l.beat === B[shot].index);
   const out = [];
   const add = (c) => out.push(c);
-  let gi = 0, ci = 0;
+  let gi = 0;
   const grass = (at, peak, pan) => { const [from, len] = GRASS[gi++ % GRASS.length]; add({ snd: 'grass', at, from, len, peak, pan, fadeOut: 0.08 }); };
-  const cobble = (at, peak, pan) => { const [from, len] = COBBLE[ci++ % COBBLE.length]; add({ snd: 'cobble', at, from, len, peak, pan, fadeOut: 0.06 }); };
 
-  // ---- ambience: the village at dusk (crickets) until the cut to the field,
-  // the open field at night (crickets, wind) until they reach the square again,
-  // then the village once more, gone a second into the verse card so the
+  // ---- ambience: the farm at dusk (crickets) until the cut to the field,
+  // the open field at night (crickets, wind) until they are home at the barn,
+  // then the farm once more, gone a second into the verse card so the
   // worship music starts clean.
-  const field0 = B.fieldNight.start, home = B.square.start, bedEnd = S.verse.in + 1.0;
+  // (revision 2, the barn story: barn sounds, the flock and the barn door
+  // still to add, from fresh downloads, when the final mix is made)
+  const field0 = B.fieldNight.start, home = B.home.start, bedEnd = S.verse.in + 1.0;
   add({ snd: 'village', bed: true, at: 0, from: 12.0, len: field0 + 0.3, lufs: -34, tame: 10, fadeIn: 0.4, fadeOut: 0.6, curve: 'power' });
   add({ snd: 'night', bed: true, at: field0 - 0.3, from: 20.0, len: home - field0 + 0.6, lufs: -32, tame: 10, fadeIn: 0.6, fadeOut: 0.9, curve: 'power' });
   add({ snd: 'village', bed: true, at: home - 0.3, from: 60.0, len: bedEnd - home + 0.3, lufs: -35, tame: 10, fadeIn: 0.9, fadeOut: 2.6, curve: 'power' });
@@ -55,14 +54,14 @@ export function cues(S) {
   // ---- 2 jesusLantern: He lifts the lantern (LANTERN_UP blends in over local 0.3..1.1)
   add({ snd: 'lantern', at: B.jesusLantern.start + 0.35, from: 1.85, len: 0.65, peak: -31, pan: 0.2, fadeIn: 0.02, fadeOut: 0.15 });
 
-  // ---- 6 gate: Jesus walks toward the camera, x 0.7 -> -2.6 at a steady pace,
-  // a foot down every 0.62 m; Clay runs after Him from local 2.7
-  // (x = 1.3 * ease.in(run), a foot down every 0.38 m).
+  // ---- 6 gate: Jesus walks the dirt path toward the camera, x 1.2 -> -2.9 at
+  // a steady pace, a foot down every 0.62 m; Clay runs after Him from local 2.5
+  // (1.75 m along ease.in(run), a foot down every 0.38 m).
   {
-    const b = B.gate, D = 3.3, v = D / b.dur;
-    for (let k = 0; 0.62 * (k + 0.5) < D; k++) cobble(b.start + 0.62 * (k + 0.5) / v, -29 + k * 1.5, -0.15 - k * 0.08);
-    const runDur = b.dur - 2.7;
-    for (const d of [0.19, 0.57, 0.95]) cobble(b.start + 2.7 + unIn(d / 1.3) * runDur, -27, 0.15);
+    const b = B.gate, D = 4.1, v = D / b.dur;
+    for (let k = 0; 0.62 * (k + 0.5) < D; k++) grass(b.start + 0.62 * (k + 0.5) / v, -30 + k * 1.2, -0.15 - k * 0.06);
+    const runDur = b.dur - 2.5;
+    for (const d of [0.19, 0.57, 0.95, 1.33]) grass(b.start + 2.5 + unIn(d / 1.75) * runDur, -28, 0.15);
   }
 
   // ---- 7 fieldNight: a far owl as we arrive; they walk in through the grass
@@ -129,13 +128,13 @@ export function cues(S) {
     }
   }
 
-  // ---- 16 square: the lamb hops down (local 0.25..0.7) and scampers to the
-  // Neighbor (0.7..1.45); she hugs it (1.45..2.0); the sparrow starts singing
-  // (beak from local 1.6) and sings on, softly, until the verse card.
+  // ---- 16 home: the lamb hops down (local 0.25..0.7) and scampers across the
+  // yard to the Neighbor (0.7..1.45); she hugs it (1.45..2.0); the sparrow
+  // starts singing (beak from local 1.6) and sings on, softly, until the verse card.
   {
-    const b = B.square;
+    const b = B.home;
     add({ snd: 'cloth', at: b.start + 0.3, from: 4.6, len: 0.35, peak: -34, fadeIn: 0.02, fadeOut: 0.1 });
-    for (const [i, l] of [[0, 0.72], [1, 0.9], [2, 1.08], [3, 1.26]]) cobble(b.start + l, -33 - i, -0.3 - 0.05 * i);
+    for (const [i, l] of [[0, 0.72], [1, 0.9], [2, 1.08], [3, 1.26]]) grass(b.start + l, -35 - i, -0.3 - 0.05 * i);
     add({ snd: 'cloth', at: b.start + 1.45, from: 7.6, len: 0.7, peak: -32, pan: -0.35, fadeIn: 0.05, fadeOut: 0.2 });
     const sing = b.start + 1.6;
     add({ snd: 'sparrow', at: sing, from: 0.2, len: S.verse.in + 0.5 - sing, lufs: -32, pan: 0.45, fadeIn: 0.15, fadeOut: 1.5, curve: 'power' });
