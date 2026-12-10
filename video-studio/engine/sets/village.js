@@ -4,7 +4,9 @@
 //   square           cobbles from the wall out to the house fronts at z ~9
 //   lamppost         (1.95, 0, 3.4), sparrow perch on its crossbar
 //   behind the wall  grass, a big tree, bushes, distant houses and hills
-// setDusk(k): 0 = warm late afternoon, 1 = dusk (lamps and windows on).
+// setDusk(k): 0 = warm late afternoon, 1 = dusk (lamps and windows on),
+//             2 = night (moonlight, a moon in the sky; episode 2).
+// setShadowFocus(x, z): centre of the sun/moon shadow box (it covers ~9 m).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, lerp } from '../kit.js';
@@ -13,7 +15,7 @@ export const SEAT = 0.48;
 export const LAMP = { pos: [1.95, 0, 3.4], perch: [2.17, 2.52, 3.4], light: [1.95, 2.78, 3.4] };
 
 // one merged, vertex-coloured, flat-shaded mesh per material
-class Bucket {
+export class Bucket {
   constructor() { this.geos = []; }
   add(g, color, { jitter = 0, seed = 1, pos, rot, scale, shade = 0.06, r } = {}) {
     g = g.index ? g.toNonIndexed() : g;
@@ -46,7 +48,7 @@ class Bucket {
   }
 }
 
-const std = (o = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0, ...o });
+export const std = (o = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0, ...o });
 
 function skyDome() {
   const u = {
@@ -257,10 +259,18 @@ export function buildVillage(scene, { seed = 7 } = {}) {
   const SKY = {
     day: { top: '#8f9fe0', mid: '#c3c0ec', horizon: '#f8d8c4', sun: '#ffd9a8', fog: '#eed3c8' },
     dusk: { top: '#3e3f7e', mid: '#7f6fae', horizon: '#f29a7c', sun: '#ff8a5a', fog: '#9d7f9e' },
+    night: { top: '#0a0f2c', mid: '#18214d', horizon: '#34396a', sun: '#a9b8ff', fog: '#141a36' },
   };
+  // the moon (night only): a pale disc far out in the sky, in the moonlight's direction
+  const MOON_DIR = new THREE.Vector3(-0.32, 0.5, -0.8).normalize();
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(3.4, 24), new THREE.MeshBasicMaterial({ color: '#fbf5dc', fog: false, transparent: true, opacity: 0 }));
+  moon.position.copy(MOON_DIR).multiplyScalar(150); moon.lookAt(0, 0, 0); moon.renderOrder = -9; scene.add(moon);
+  const duskSunDir = new THREE.Vector3();
   const ca = new THREE.Color(), cb = new THREE.Color();
   const mix = (a, b, k, out) => out.copy(ca.set(a)).lerp(cb.set(b), k);
   function setDusk(k) {
+    if (k > 1) return setNight(Math.min(1, k - 1));
+    moon.material.opacity = 0; moon.visible = false;
     const D = SKY.day, N = SKY.dusk;
     mix(D.top, N.top, k, sky.u.top.value); mix(D.mid, N.mid, k, sky.u.mid.value); mix(D.horizon, N.horizon, k, sky.u.horizon.value);
     mix(D.sun, N.sun, k, sky.u.sunCol.value); sky.u.sunAmt.value = lerp(0.6, 1.0, k);
@@ -276,8 +286,26 @@ export function buildVillage(scene, { seed = 7 } = {}) {
     glassMat.emissiveIntensity = on * 1.6;
     lamp.intensity = on * 3.2;
   }
+  // dusk (n = 0) to night (n = 1): the sun light becomes a cool moonlight from MOON_DIR
+  function setNight(n) {
+    const D = SKY.dusk, N = SKY.night;
+    mix(D.top, N.top, n, sky.u.top.value); mix(D.mid, N.mid, n, sky.u.mid.value); mix(D.horizon, N.horizon, n, sky.u.horizon.value);
+    mix(D.sun, N.sun, n, sky.u.sunCol.value); sky.u.sunAmt.value = lerp(1.0, 0.55, n);
+    mix(D.fog, N.fog, n, scene.fog.color);
+    duskSunDir.set(-6.5, 12 * 0.16 + 0.6, 9).normalize();
+    const dir = duskSunDir.clone().lerp(MOON_DIR, n).normalize();
+    sky.u.sunDir.value.copy(dir);
+    sun.position.copy(dir).multiplyScalar(14).add(sun.target.position);
+    sun.intensity = lerp(1.05, 0.75, n); mix('#ff9d6e', '#9fb2ff', n, sun.color);
+    hemi.intensity = lerp(0.85, 0.5, n); mix('#8f86d6', '#5a68b4', n, hemi.color); mix('#4f4150', '#1c1f2e', n, hemi.groundColor);
+    rim.intensity = lerp(0.9, 0.75, n); mix('#9fa6ff', '#8796ff', n, rim.color);
+    glassMat.emissiveIntensity = 1.6;
+    lamp.intensity = 3.2;
+    moon.visible = n > 0.01; moon.material.opacity = n;
+  }
+  function setShadowFocus(x, z) { sun.target.position.set(x, 0, z); sun.target.updateMatrixWorld(); }
   setDusk(0);
-  return { world, setDusk, sun, hemi, lamp, SEAT, LAMP };
+  return { world, setDusk, setShadowFocus, sun, hemi, lamp, moon, MOON_DIR, SEAT, LAMP };
 }
 
 // triangular prism (roofs): ridge along x
