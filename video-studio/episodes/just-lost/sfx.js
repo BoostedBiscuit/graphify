@@ -27,6 +27,8 @@ export const sounds = {
   sparrow: { id: 'epidemic_sound:a5b9501d-80f2-4a47-a696-c841bb1407f9', title: 'Birds, Songbird, Hedge Sparrow Song' },
   lantern: { id: 'epidemic_sound:c3542b7c-c562-4a45-9023-7a8f6febf49e', title: 'Metal, Handle, Lantern, Squeaks, Moves' },
   cloth:   { id: 'epidemic_sound:b4ef65b4-509b-4d51-9d3f-4c4f5f6cebce', title: 'Cloth, Movement, Cotton, Varied Movement' },
+  flock:   { id: 'epidemic_sound:a6b7499d-c024-4af8-86ae-1c95927448af', title: 'Ambience, Farm, Sheep & Lambs, Distant, Near' },
+  door:    { id: 'epidemic_sound:9eea8935-be62-47ab-805b-9b4b78e01112', title: 'Doors, Wood, Barn, Mic Close, Metal Hinges, Squeaky, Close, Push, Exterior' },
 };
 
 // clean single steps, picked from the recordings' envelopes: [from, len] seconds
@@ -44,24 +46,28 @@ export function cues(S) {
   // the open field at night (crickets, wind) until they are home at the barn,
   // then the farm once more, gone a second into the verse card so the
   // worship music starts clean.
-  // (revision 2, the barn story: barn sounds, the flock and the barn door
-  // still to add, from fresh downloads, when the final mix is made)
+  // The flock in the barn is a bed too (ducked under the lines): the sparse
+  // stretches of the recording, a bleat every few seconds, in the yard until
+  // the cut to the field and again from home until they are asleep.
   const field0 = B.fieldNight.start, home = B.home.start, bedEnd = S.verse.in + 1.0;
   add({ snd: 'village', bed: true, at: 0, from: 12.0, len: field0 + 0.3, lufs: -34, tame: 10, fadeIn: 0.4, fadeOut: 0.6, curve: 'power' });
   add({ snd: 'night', bed: true, at: field0 - 0.3, from: 20.0, len: home - field0 + 0.6, lufs: -32, tame: 10, fadeIn: 0.6, fadeOut: 0.9, curve: 'power' });
   add({ snd: 'village', bed: true, at: home - 0.3, from: 60.0, len: bedEnd - home + 0.3, lufs: -35, tame: 10, fadeIn: 0.9, fadeOut: 2.6, curve: 'power' });
+  add({ snd: 'flock', bed: true, at: 0, from: 100.0, len: field0 + 0.3, peak: -34, pan: -0.3, fadeIn: 0.2, fadeOut: 0.6, curve: 'power' });
+  // home: they greet the Lamb, then murmur and go quiet as they lie down (settle)
+  add({ snd: 'flock', bed: true, at: home - 0.3, from: 124.0, len: B.stars.start - home + 0.3, peak: -35, pan: -0.3, fadeIn: 0.6, fadeOut: 1.5, curve: 'power' });
 
   // ---- 2 jesusLantern: He lifts the lantern (LANTERN_UP blends in over local 0.3..1.1)
   add({ snd: 'lantern', at: B.jesusLantern.start + 0.35, from: 1.85, len: 0.65, peak: -31, pan: 0.2, fadeIn: 0.02, fadeOut: 0.15 });
 
   // ---- 6 gate: Jesus walks the dirt path toward the camera, x 1.2 -> -2.9 at
   // a steady pace, a foot down every 0.62 m; Clay runs after Him from local 2.5
-  // (1.75 m along ease.in(run), a foot down every 0.38 m).
+  // (1.15 m along ease.in(run), a foot down every 0.38 m).
   {
     const b = B.gate, D = 4.1, v = D / b.dur;
     for (let k = 0; 0.62 * (k + 0.5) < D; k++) grass(b.start + 0.62 * (k + 0.5) / v, -30 + k * 1.2, -0.15 - k * 0.06);
     const runDur = b.dur - 2.5;
-    for (const d of [0.19, 0.57, 0.95, 1.33]) grass(b.start + 2.5 + unIn(d / 1.75) * runDur, -28, 0.15);
+    for (const d of [0.19, 0.57, 0.95]) grass(b.start + 2.5 + unIn(d / 1.15) * runDur, -28, 0.15);
   }
 
   // ---- 7 fieldNight: a far owl as we arrive; they walk in through the grass
@@ -137,11 +143,19 @@ export function cues(S) {
     for (const [i, l] of [[0, 0.72], [1, 0.9], [2, 1.08], [3, 1.26]]) grass(b.start + l, -35 - i, -0.3 - 0.05 * i);
     add({ snd: 'cloth', at: b.start + 1.45, from: 7.6, len: 0.7, peak: -32, pan: -0.35, fadeIn: 0.05, fadeOut: 0.2 });
     const sing = b.start + 1.6;
-    add({ snd: 'sparrow', at: sing, from: 0.2, len: S.verse.in + 0.5 - sing, lufs: -32, pan: 0.45, fadeIn: 0.15, fadeOut: 1.5, curve: 'power' });
+    // the recording is 12.6 s: he sings it through, then starts again (crossfaded)
+    const end = S.verse.in + 0.5, again = sing + 10.6;
+    add({ snd: 'sparrow', at: sing, from: 0.2, len: Math.min(12.2, end - sing), lufs: -32, pan: 0.45, fadeIn: 0.15, fadeOut: 1.4, curve: 'power' });
+    for (let at = again; at < end - 1; at += 10.6) add({ snd: 'sparrow', at, from: 0.5, len: Math.min(11.9, end - at), lufs: -33, pan: 0.45, fadeIn: 1.2, fadeOut: 1.4, curve: 'power' });
   }
 
   // ---- 17 final: one last happy bleat after "And I'll be there."
   add({ snd: 'lamb', at: lineIn('final').end + 0.1, from: 47.32, len: 0.7, peak: -31, pan: -0.25, fadeIn: 0.02, fadeOut: 0.15 });
+
+  // ---- 19 stars: off to the left, the barn door is pushed shut for the night
+  // (the doors are drawn shut from this shot on; the creak runs 0.1..1.8 s of
+  // the recording, the close lands at about 2.3 s)
+  add({ snd: 'door', at: B.stars.start + 0.3, from: 0.1, len: 2.9, peak: -35, pan: -0.6, fadeIn: 0.05, fadeOut: 0.5 });
 
   return out;
 }

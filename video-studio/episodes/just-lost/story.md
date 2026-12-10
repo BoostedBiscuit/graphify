@@ -1,9 +1,10 @@
 # "Just Lost": Episode 2 story
 
-**Status (revision 2):** the story now starts in a barn. Lines 1, 2 and 5 are new DRAFTS waiting for the user's approval
-and are not recorded yet; the other 15 lines keep their recordings. Picture restaged in `episode.js` with every character
-whole on screen (checked with `tools/framing.mjs`). The video runs exactly 2:00: after the last line comes a wordless ending
-for the user's worship song, with the verse card and then a quote card. Sound effects (`sfx.js`) still need updating for the new shots.
+**Status (revision 2):** the story starts in a barn. The user approved the three new lines (1, 2 and 5); all 18 lines
+are recorded. The user decided against a fixed 2:00 length, so the video runs its natural length, about 1:41: the last
+line, a wordless ending, the verse card (about 1:23 to 1:33) and the quote card to the end, all left quiet for the
+user's worship song. The cameras sit closer than before, with seven waist-up close shots cut between the full shots;
+everyone else is whole on screen (all checked with `tools/framing.mjs`).
 
 **In one sentence:** At dusk the Neighbor counts her lambs in the barn and gets to nine: the little one, our Lamb, is missing.
 Clay thinks it's "just one lamb", but Jesus leaves everyone to search the dark field, finds it in the thorns and carries it home in His arms, and Clay learns Jesus came looking for them too.
@@ -32,51 +33,38 @@ farm at night: tall grass, pines, fireflies, a thorn bush. Jesus carries a lante
 
 ## Beats
 
-| # | Shot | What we see | Line |
-|---|------|-------------|------|
-| 1 | The barn at dusk | The Neighbor counts the flock in the barn, pointing at each lamb. | **NEIGHBOR:** "Seven... eight... nine..." *(draft)* |
-| 2 | Nine | She stops, turns to Clay and Jesus, and points back at the empty spot in the straw. | **NEIGHBOR:** "Nine? The little one was right here a minute ago." *(draft)* |
-| 3 | Jesus | Jesus raises His lantern and looks out toward the field. | **JESUS:** "Stay together. I'm going to find the little one." |
-| 4 | Clay, worried | Clay looks out at the darkening field. | **CLAY:** "But Jesus, it's getting dark." |
-| 5 | Clay and the barn | Clay gestures at the flock in the barn. | **CLAY:** "It's just one lamb. The other nine are still here." *(draft)* |
-| 6 | Jesus close-up | Warm, certain. | **JESUS:** "One is never just one to Me." |
-| 7 | The gate | Jesus walks out into the field with the lantern. Clay hesitates, then hurries after Him. | **CLAY:** "Wait! I'm coming with You." |
-| 8 | Night field | Moonlight, tall grass, wind. Jesus lifts the lantern and calls out. | **JESUS:** "Little one! Where are you?" |
-| 9 | The thorns | A faint bleat. The lantern light finds the Lamb tangled in a thorn bush. | **CLAY:** "There! In the thorns!" |
-| 10 | Jesus kneels | Jesus gently frees the Lamb. | **JESUS:** "Easy now. I've got you." |
-| 11 | Clay | Clay watches, puzzled. | **CLAY:** "Aren't You upset that it wandered off?" |
-| 12 | Jesus smiles | Jesus lifts the Lamb up and carries it in His arms. | **JESUS:** "No. I'm just glad I found the little one." |
-| 13 | Walking home | The village lights ahead. Clay carries the lantern beside Jesus and looks up at Him. | **CLAY:** "Jesus, would You have come looking for me too?" |
-| 14 | Jesus | He looks down at Clay and smiles. | **JESUS:** "I already did." |
-| 15 | Clay | Clay stops walking, surprised. | **CLAY:** "Even when I wander off?" |
-| 16 | Two-shot | Jesus rests a hand on Clay's shoulder and they walk on. | **JESUS:** "Especially then." |
-| 17 | Home at the barn | They reach the barn. The Lamb hops down and runs to the Neighbor, who kneels and hugs it; the flock looks up and the lambs hop. Sparrow sings from the lamppost. | **JESUS:** "You never have to find your way back alone." |
-| 18 | Final | Everyone together at the barn door. Jesus turns to Clay. | **JESUS:** "Just call My name. And I'll be there." |
-| 19 | Settling (no words) | Inside the barn the flock lies down one by one; the Lamb falls asleep and the Neighbor strokes it. | |
-| 20 | Goodnight (no words) | The Neighbor waves from the barn door; Jesus and Clay walk to the wall. | |
-| 21 | Stars (no words) | The barn is shut. Jesus and Clay sit on the wall; Jesus points up at the stars; Sparrow sings on the lamppost. | |
-| 22 | The sky (no words) | The camera rises to the starry sky: the verse card, then the quote card. | |
+Framing: **full** = everyone on screen whole, head to feet; **close** = waist-up at most (the bottom edge may crop
+below the hips; nobody is cut by the sides or the top).
 
-Length: exactly 2:00. The dialogue takes about 70 s; the wordless ending fills the rest, so the worship song has room.
+| # | Shot | Framing | What we see | Line |
+|---|------|---------|-------------|------|
+| 1 | The barn at dusk | full | The Neighbor counts the flock in the barn, pointing at each lamb. | **NEIGHBOR:** "Seven... eight... nine..." |
+| 2 | Nine | close | She stops, turns to Clay and Jesus, and points back at the empty spot in the straw. | **NEIGHBOR:** "Nine? The little one was right here a minute ago." |
+| 3 | Jesus | close | Jesus raises His lantern and looks out toward the field. | **JESUS:** "Stay together. I'm going to find the little one." |
+| 4 | Clay, worried | close | Clay looks up at the darkening sky; behind him the Neighbor hurries back to the barn door. | **CLAY:** "But Jesus, it's getting dark." |
+| 5 | Clay and the barn | full | Clay turns and opens his arms at the flock; the Neighbor stands in the doorway. | **CLAY:** "It's just one lamb. The other nine are still here." |
+| 6 | Jesus close-up | close | Warm, certain. | **JESUS:** "One is never just one to Me." |
+| 7 | The gate | full | Jesus walks out into the field with the lantern. Clay hesitates, then hurries after Him. | **CLAY:** "Wait! I'm coming with You." |
+| 8 | Night field | full | Moonlight, tall grass, wind. Jesus lifts the lantern and calls out. | **JESUS:** "Little one! Where are you?" |
+| 9 | The thorns | full | A faint bleat. The lantern light finds the Lamb tangled in a thorn bush. | **CLAY:** "There! In the thorns!" |
+| 10 | Jesus kneels | full | Jesus gently frees the Lamb. | **JESUS:** "Easy now. I've got you." |
+| 11 | Clay | full | Clay watches, puzzled. | **CLAY:** "Aren't You upset that it wandered off?" |
+| 12 | Jesus smiles | full | Jesus lifts the Lamb up and carries it in His arms. | **JESUS:** "No. I'm just glad I found the little one." |
+| 13 | Walking home | full | The village lights ahead. Clay carries the lantern beside Jesus and looks up at Him. | **CLAY:** "Jesus, would You have come looking for me too?" |
+| 14 | Jesus | close | He looks down at Clay and smiles, the Lamb in His arms. | **JESUS:** "I already did." |
+| 15 | Clay | close | Clay stops walking, surprised. | **CLAY:** "Even when I wander off?" |
+| 16 | Two-shot | full | Jesus rests a hand on Clay's shoulder and they walk on. | **JESUS:** "Especially then." |
+| 17 | Home at the barn | full | They reach the barn. The Lamb hops down and runs to the Neighbor, who kneels and hugs it; the flock looks up and the lambs hop. Sparrow sings from the lamppost. | **JESUS:** "You never have to find your way back alone." |
+| 18 | Final | close | Over Clay's shoulder: Jesus, His hand on Clay's shoulder, speaks to him. | **JESUS:** "Just call My name. And I'll be there." |
+| 19 | Settling (no words) | full | Inside the barn the flock lies down one by one; the Lamb falls asleep and the Neighbor strokes it. | |
+| 20 | Stars (no words) | full | We hear the barn door pushed shut. Jesus and Clay sit on the wall; Jesus points up at the stars; Sparrow sings on the lamppost. | |
+| 21 | The sky (no words) | full | The camera rises to the starry sky: the verse card, then the quote card. | |
 
-## Draft: dialogue for the ending (the user asked for more dialogue so the video runs exactly 2:00)
-Not recorded yet; waiting for the user's approval or edits. These replace most of the wordless ending;
-the verse and quote cards stay quiet for the worship song.
+Length: about 1:41, not fixed (the user's choice). The dialogue ends at about 1:09; the wordless ending, the verse card
+and the quote card fill the rest, so the worship song has room.
 
-| Shot | What we see | Line |
-|------|-------------|------|
-| Settling | Inside the barn the flock lies down; the Neighbor counts them again. | **NEIGHBOR:** "...eight, nine... ten! Everyone's home." |
-| Goodnight | The Neighbor waves from the barn door; Jesus and Clay walk to the wall. | **NEIGHBOR:** "Thank You, Jesus. Goodnight, you two!" / **JESUS:** "Goodnight. Rest well." |
-| Stars | Jesus and Clay sit on the wall under the stars. | **CLAY:** "Jesus... there are so many stars." |
-| Jesus | He points up. | **JESUS:** "And I know every one of them by name." |
-| Clay | | **CLAY:** "Even the little ones?" |
-| Jesus | | **JESUS:** "Especially the little ones." |
-| Two-shot | | **CLAY:** "So I'm never just one... am I?" / **JESUS:** "Never. Not to Me." |
-| Rest (no words) | Clay leans on Jesus and closes his eyes. | |
-| The sky (no words) | Verse card (8 s), then the quote card (5 s). | |
-
-Estimated timing (before recording): dialogue ends at about 1:40, the video at exactly 2:00; a short quiet
-beat before the verse absorbs the difference once the real takes are in.
+The user asked for more dialogue; of the lines drafted, the user approved only the three opening lines (1, 2 and 5 above),
+and the drafts for the ending were dropped.
 
 ## Closing verse card
 > "For the Son of man is come to seek and to save that which was lost."
@@ -97,5 +85,7 @@ From this episode's quote pictures (`quotes.js`).
 3. New to build: the night field, a lantern, a thorn bush, and Jesus carrying the Lamb in His arms.
    (The Lamb stands upright, so it rides in His arms rather than across His shoulders, where it would run into
    His halo. In this episode the Lamb is drawn at 0.82 of its Episode 1 size, "the little one", so it fits in His arms.)
-4. Sound effect ideas: wind in the grass, crickets, an owl, a faint bleat, rustling thorns, footsteps in grass, and Sparrow singing at the end.
-   Fresh downloads are needed for this video (see Episode 1, note 8).
+4. Sound effects (`sfx.js`): crickets at the farm, the flock bleating softly in the barn, wind and crickets in the field,
+   an owl, the Lamb's bleats, rustling thorns, footsteps in the grass, the lantern's handle, cloth, Sparrow singing at the
+   end and the barn door shutting for the night. Fresh downloads are needed for every new version of this video
+   (see Episode 1, note 8).
