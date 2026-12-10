@@ -59,6 +59,25 @@ farm at night: tall grass, pines, fireflies, a thorn bush. Jesus carries a lante
 
 Length: exactly 2:00. The dialogue takes about 70 s; the wordless ending fills the rest, so the worship song has room.
 
+## Draft: dialogue for the ending (the user asked for more dialogue so the video runs exactly 2:00)
+Not recorded yet; waiting for the user's approval or edits. These replace most of the wordless ending;
+the verse and quote cards stay quiet for the worship song.
+
+| Shot | What we see | Line |
+|------|-------------|------|
+| Settling | Inside the barn the flock lies down; the Neighbor counts them again. | **NEIGHBOR:** "...eight, nine... ten! Everyone's home." |
+| Goodnight | The Neighbor waves from the barn door; Jesus and Clay walk to the wall. | **NEIGHBOR:** "Thank You, Jesus. Goodnight, you two!" / **JESUS:** "Goodnight. Rest well." |
+| Stars | Jesus and Clay sit on the wall under the stars. | **CLAY:** "Jesus... there are so many stars." |
+| Jesus | He points up. | **JESUS:** "And I know every one of them by name." |
+| Clay | | **CLAY:** "Even the little ones?" |
+| Jesus | | **JESUS:** "Especially the little ones." |
+| Two-shot | | **CLAY:** "So I'm never just one... am I?" / **JESUS:** "Never. Not to Me." |
+| Rest (no words) | Clay leans on Jesus and closes his eyes. | |
+| The sky (no words) | Verse card (8 s), then the quote card (5 s). | |
+
+Estimated timing (before recording): dialogue ends at about 1:40, the video at exactly 2:00; a short quiet
+beat before the verse absorbs the difference once the real takes are in.
+
 ## Closing verse card
 > "For the Son of man is come to seek and to save that which was lost."
 > Luke 19:10 KJV
