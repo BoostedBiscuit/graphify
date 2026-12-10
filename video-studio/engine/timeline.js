@@ -19,6 +19,11 @@ export const RHYTHM = {
   verseFadeIn: 0.35,
   verseHold: 2.6,
   verseFadeOut: 0.25,
+  // optional quote card after the verse (script.quote)
+  quoteDelay: 0.3,
+  quoteFadeIn: 0.4,
+  quoteHold: 4.4,
+  quoteFadeOut: 0.3,
   outro: 0.55,
 };
 
@@ -38,6 +43,16 @@ export function lineId(beatIndex, lineIndex) {
  * @param {object} timing  optional { lines: { [id]: { dur, env } } } from tools/tts.mjs
  */
 export function schedule(script, timing = {}) {
+  // script.length (seconds): the beat marked `stretch: true` (a beat without
+  // lines) is lengthened or shortened so the whole video lasts exactly that long.
+  const first = schedulePass(script, timing, 0);
+  if (!script.length) return first;
+  const s = schedulePass(script, timing, script.length - first.total);
+  if (Math.abs(s.total - script.length) < 1e-6) { s.total = script.length; s.beats.at(-1).end = script.length; s.beats.at(-1).dur = script.length - s.beats.at(-1).start; }
+  return s;
+}
+
+function schedulePass(script, timing, extra) {
   const R = { ...RHYTHM, ...(script.rhythm || {}) };
   const known = (timing && timing.lines) || {};
   const beats = [];
@@ -65,7 +80,7 @@ export function schedule(script, timing = {}) {
     if (beatLines.length) {
       end = cursor - (beatLines.at(-1).gap ?? R.lineGap) + (beat.tail ?? R.tail);
     } else {
-      end = start + (beat.dur ?? 1.5);
+      end = start + Math.max(0.5, (beat.dur ?? 1.5) + (beat.stretch ? extra : 0));
     }
     if (beat.minDur) end = Math.max(end, start + beat.minDur);
     beats.push({ ...beat, index: bi, start, end, dur: end - start });
@@ -77,11 +92,24 @@ export function schedule(script, timing = {}) {
   if (script.verse) {
     const last = beats.at(-1);
     const lastLineEnd = lines.length ? lines.at(-1).end : last.start;
-    const vIn = lastLineEnd + R.verseDelay;
-    const vOut = vIn + R.verseFadeIn + R.verseHold;
+    // verse.at: seconds after the last beat starts (a wordless closing shot); else after the last line
+    const vIn = script.verse.at !== undefined ? last.start + script.verse.at : lastLineEnd + R.verseDelay;
+    const vOut = vIn + R.verseFadeIn + (script.verse.hold ?? R.verseHold);
     verse = { ...script.verse, in: vIn, fadeIn: R.verseFadeIn, out: vOut, fadeOut: R.verseFadeOut };
     const end = vOut + R.verseFadeOut + R.outro;
     last.end = Math.max(last.end, end);
+    last.dur = last.end - last.start;
+    t = last.end;
+  }
+
+  // Quote card: follows the verse (or the last line), on the same final beat.
+  let quote = null;
+  if (script.quote) {
+    const last = beats.at(-1);
+    const after = verse ? verse.out + verse.fadeOut + R.quoteDelay : (lines.length ? lines.at(-1).end : last.start) + R.verseDelay;
+    const qOut = after + R.quoteFadeIn + (script.quote.hold ?? R.quoteHold);
+    quote = { ...script.quote, in: after, fadeIn: R.quoteFadeIn, out: qOut, fadeOut: R.quoteFadeOut };
+    last.end = Math.max(last.end, qOut + R.quoteFadeOut + R.outro);
     last.dur = last.end - last.start;
     t = last.end;
   }
@@ -101,7 +129,7 @@ export function schedule(script, timing = {}) {
     follow = { ...script.follow, in: at, out: at + (script.follow.dur ?? 4.0) };
   }
 
-  return { beats, lines, verse, hook, follow, total: t };
+  return { beats, lines, verse, quote, hook, follow, total: t };
 }
 
 export function beatAt(sched, t) {

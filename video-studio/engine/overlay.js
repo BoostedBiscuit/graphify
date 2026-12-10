@@ -13,6 +13,8 @@ export const TYPE = {
   hook: { size: 52, lineH: 60, firstBaseline: 250, subSize: 28, subBaseline: 494, subColor: '#f2d379', maxW: 640 },
   verse: { size: 38, lineH: 44.5, firstBaseline: 316, refSize: 25, refGap: 34, refColor: '#e8cf6c', maxW: 520 },
   pill: { cy: 820, h: 66, w: 552, text: 32 },
+  // quote card after the verse: `*...*` words in gold
+  quote: { size: 44, lineH: 54, centerY: 360, maxW: 540, gold: '#f2d379' },
 };
 
 export async function loadFonts() {
@@ -48,6 +50,7 @@ export class Overlay {
     this.drawCaption(t);
     this.drawFollow(t);
     this.drawVerse(t);
+    this.drawQuote(t);
     x.restore();
   }
 
@@ -120,6 +123,58 @@ export class Overlay {
     lines.forEach((ln, i) => this.outlined(ln, 360, T.firstBaseline + i * T.lineH, { font, lw: 7, stroke: 'rgba(0,0,0,0.92)', shadow: 'rgba(0,0,0,0.7)', sx: 2, sy: 3, blur: 3 }));
     const refY = T.firstBaseline + (lines.length - 1) * T.lineH + T.refGap;
     this.outlined(v.ref, 360, refY, { font: `bold ${T.refSize}px ${SANS}`, fill: T.refColor, lw: 4 });
+    x.restore();
+  }
+
+  // Quote card (after the verse): serif, centred in the sky, "*...*" in gold
+  // with a soft glow, a short gold rule above and below.
+  drawQuote(t) {
+    const q = this.sched.quote; if (!q) return;
+    const a = Math.min(seg(t, q.in, q.in + q.fadeIn), 1 - seg(t, q.out, q.out + q.fadeOut));
+    if (a <= 0) return;
+    const T = TYPE.quote, x = this.x;
+    const font = `bold ${T.size}px ${SERIF}`;
+    x.save(); x.globalAlpha = a; x.font = font;
+    // words made of runs with a gold flag
+    const words = [];
+    let gold = false;
+    for (const w of q.text.split(/\s+/)) {
+      const runs = []; let cur = '';
+      for (const ch of w) {
+        if (ch === '*') { if (cur) runs.push({ t: cur, gold }); cur = ''; gold = !gold; continue; }
+        cur += ch;
+      }
+      if (cur) runs.push({ t: cur, gold });
+      if (runs.length) words.push(runs);
+    }
+    const sp = x.measureText(' ').width;
+    const wWidth = (runs) => runs.reduce((s, r) => s + x.measureText(r.t).width, 0);
+    const lines = []; let ln = [], lw = 0;
+    for (const w of words) {
+      const ww = wWidth(w);
+      if (ln.length && lw + sp + ww > T.maxW) { lines.push({ ln, lw }); ln = []; lw = 0; }
+      lw += (ln.length ? sp : 0) + ww; ln.push(w);
+    }
+    if (ln.length) lines.push({ ln, lw });
+    const top = T.centerY - (lines.length * T.lineH) / 2;
+    const items = [];
+    lines.forEach(({ ln, lw }, i) => {
+      let px = 360 - lw / 2; const y = top + (i + 0.78) * T.lineH;
+      for (const w of ln) {
+        for (const r of w) { const rw = x.measureText(r.t).width; items.push({ ...r, cx: px + rw / 2, y }); px += rw; }
+        px += sp;
+      }
+    });
+    // outlines first (so a run's stroke never covers its neighbour), then the fills
+    for (const it of items) this.outlined(it.t, it.cx, it.y, { font, fill: 'rgba(0,0,0,0)', lw: 7, stroke: 'rgba(0,0,0,0.92)', shadow: 'rgba(0,0,0,0.7)', sx: 2, sy: 3, blur: 3 });
+    x.textAlign = 'center';
+    for (const it of items) {
+      x.shadowColor = it.gold ? 'rgba(255,190,90,0.65)' : 'transparent'; x.shadowBlur = it.gold ? 14 : 0; x.shadowOffsetX = 0; x.shadowOffsetY = 0;
+      x.fillStyle = it.gold ? T.gold : '#ffffff'; x.fillText(it.t, it.cx, it.y);
+    }
+    // short gold rules above and below
+    x.fillStyle = T.gold; x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 3; x.shadowOffsetY = 1.5;
+    for (const y of [top - 22, top + lines.length * T.lineH + 16]) x.fillRect(360 - 34, y, 68, 3);
     x.restore();
   }
 

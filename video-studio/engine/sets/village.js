@@ -50,7 +50,7 @@ export class Bucket {
 
 export const std = (o = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0, ...o });
 
-function skyDome() {
+export function skyDome() {
   const u = {
     top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, horizon: { value: new THREE.Color() },
     sunDir: { value: new THREE.Vector3(-0.3, 0.25, 0.9).normalize() }, sunCol: { value: new THREE.Color() }, sunAmt: { value: 0.5 },
@@ -309,13 +309,13 @@ export function buildVillage(scene, { seed = 7 } = {}) {
 }
 
 // triangular prism (roofs): ridge along x
-function prism(w, h, d) {
+export function prism(w, h, d) {
   const s = new THREE.Shape(); s.moveTo(-d / 2, 0); s.lineTo(d / 2, 0); s.lineTo(0, h); s.closePath();
   const g = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false });
   g.translate(0, -h / 2, -w / 2); g.rotateY(Math.PI / 2);
   return g;
 }
-function rotY([px, py, pz], yaw, x, z) {
+export function rotY([px, py, pz], yaw, x, z) {
   const c = Math.cos(yaw), s = Math.sin(yaw);
   return [x + px * c + pz * s, py, z - px * s + pz * c];
 }

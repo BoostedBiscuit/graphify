@@ -85,7 +85,14 @@ async function boot() {
     } else overlay.draw(renderer.domElement, t);
     return out.toDataURL('image/png');
   };
-  window.__world = world; window.__camera = camera; window.__ep = ep; // for debugging tools and tools/thumb.mjs
+  // pose the world at t without rendering (framing checks: tools/framing.mjs)
+  window.poseAt = (t) => {
+    world.update(ctxAt(t));
+    kit.updateAll(world.scene, t, camera);
+    world.scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+    return beatAt(sched, t).shot;
+  };
+  window.__world = world; window.__camera = camera; window.__ep = ep; window.__THREE = THREE; // for debugging tools and tools/thumb.mjs
   window.__meta = { total: sched.total, fps: ep.script.fps || 30, sched: JSON.parse(JSON.stringify(sched)) };
   window.__ready = true;
 }
