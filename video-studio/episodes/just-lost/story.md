@@ -1,10 +1,12 @@
 # "Just Lost": Episode 2 story
 
-**Status:** dialogue final (the user's pauses and emotion cues are in `script.js`); voices recorded;
-picture staged in `episode.js` (76.2 s with the 10 s verse card); sound effects in `sfx.js`; quotes in `quotes.js`.
+**Status (revision 2):** the story now starts in a barn. Lines 1, 2 and 5 are new DRAFTS waiting for the user's approval
+and are not recorded yet; the other 15 lines keep their recordings. Picture restaged in `episode.js` with every character
+whole on screen (checked with `tools/framing.mjs`). The video runs exactly 2:00: after the last line comes a wordless ending
+for the user's worship song, with the verse card and then a quote card. Sound effects (`sfx.js`) still need updating for the new shots.
 
-**In one sentence:** At dusk the Lamb goes missing. Clay thinks it's "just one lamb",
-but Jesus leaves everyone to search the dark field, finds it in the thorns and carries it home in His arms, and Clay learns Jesus came looking for them too.
+**In one sentence:** At dusk the Neighbor counts her lambs in the barn and gets to nine: the little one, our Lamb, is missing.
+Clay thinks it's "just one lamb", but Jesus leaves everyone to search the dark field, finds it in the thorns and carries it home in His arms, and Clay learns Jesus came looking for them too.
 Jesus ends with the lesson: you never have to find your way back alone.
 
 **Message:** Nobody is "just one" to Jesus. He goes after the one who is lost, and He brings them home with joy, not anger.
@@ -13,12 +15,14 @@ Jesus ends with the lesson: you never have to find your way back alone.
 - **CLAY** (main character). 6 lines. The name is never spoken.
 - **JESUS** (advisor). 9 lines.
 - **NEIGHBOR** (she). 2 lines.
-- **LAMB**. No lines; bleats only. It is the one who is lost.
+- **LAMB** (our upright character). No lines; bleats only. It is the one who is lost.
+- **THE FLOCK**: nine ordinary four-legged lambs (not characters, no lines). They sleep in the barn.
 - **SPARROW**. No lines; sings when they come home.
 
 ## Setting
-The village square at dusk (Episode 1's dusk lighting), then the field outside the village at night:
-tall grass, moonlight, a thorn bush. Jesus carries a lantern.
+A farmyard at dusk, all in the low-poly look: a red barn with the flock inside, a stone wall, a lamppost, cottages with
+chimney smoke, trees, hills and a windmill, with clouds drifting and grass and trees swaying. Then the field west of the
+farm at night: tall grass, pines, fireflies, a thorn bush. Jesus carries a lantern.
 
 ## Hook (on screen for the first two shots)
 > "Jesus, it's just
@@ -30,11 +34,11 @@ tall grass, moonlight, a thorn bush. Jesus carries a lantern.
 
 | # | Shot | What we see | Line |
 |---|------|-------------|------|
-| 1 | Square at dusk | The Neighbor looks around, worried. | **NEIGHBOR:** "Has anyone seen the lamb?" |
-| 2 | The empty spot | She points to the empty spot by the wall where the Lamb always sleeps. | **NEIGHBOR:** "It was right here a minute ago." |
+| 1 | The barn at dusk | The Neighbor counts the flock in the barn, pointing at each lamb. | **NEIGHBOR:** "Seven... eight... nine..." *(draft)* |
+| 2 | Nine | She stops, turns to Clay and Jesus, and points back at the empty spot in the straw. | **NEIGHBOR:** "Nine? The little one was right here a minute ago." *(draft)* |
 | 3 | Jesus | Jesus raises His lantern and looks out toward the field. | **JESUS:** "Stay together. I'm going to find the little one." |
 | 4 | Clay, worried | Clay looks out at the darkening field. | **CLAY:** "But Jesus, it's getting dark." |
-| 5 | Clay and the group | Clay gestures at everyone still in the square. | **CLAY:** "It's just one lamb. We're all still here." |
+| 5 | Clay and the barn | Clay gestures at the flock in the barn. | **CLAY:** "It's just one lamb. The other nine are still here." *(draft)* |
 | 6 | Jesus close-up | Warm, certain. | **JESUS:** "One is never just one to Me." |
 | 7 | The gate | Jesus walks out into the field with the lantern. Clay hesitates, then hurries after Him. | **CLAY:** "Wait! I'm coming with You." |
 | 8 | Night field | Moonlight, tall grass, wind. Jesus lifts the lantern and calls out. | **JESUS:** "Little one! Where are you?" |
@@ -46,11 +50,14 @@ tall grass, moonlight, a thorn bush. Jesus carries a lantern.
 | 14 | Jesus | He looks down at Clay and smiles. | **JESUS:** "I already did." |
 | 15 | Clay | Clay stops walking, surprised. | **CLAY:** "Even when I wander off?" |
 | 16 | Two-shot | Jesus rests a hand on Clay's shoulder and they walk on. | **JESUS:** "Especially then." |
-| 17 | The square | They reach the square. The Neighbor runs to meet them and takes the Lamb in her arms. Sparrow sings from the lamppost. | **JESUS:** "You never have to find your way back alone." |
-| 18 | Final wide | Everyone together in the lamplight. Jesus turns to Clay. The verse card fades in after the line. | **JESUS:** "Just call My name. And I'll be there." |
+| 17 | Home at the barn | They reach the barn. The Lamb hops down and runs to the Neighbor, who kneels and hugs it; the flock looks up and the lambs hop. Sparrow sings from the lamppost. | **JESUS:** "You never have to find your way back alone." |
+| 18 | Final | Everyone together at the barn door. Jesus turns to Clay. | **JESUS:** "Just call My name. And I'll be there." |
+| 19 | Settling (no words) | Inside the barn the flock lies down one by one; the Lamb falls asleep and the Neighbor strokes it. | |
+| 20 | Goodnight (no words) | The Neighbor waves from the barn door; Jesus and Clay walk to the wall. | |
+| 21 | Stars (no words) | The barn is shut. Jesus and Clay sit on the wall; Jesus points up at the stars; Sparrow sings on the lamppost. | |
+| 22 | The sky (no words) | The camera rises to the starry sky: the verse card, then the quote card. | |
 
-Length: 18 lines and 111 words (Episode 1 had 100). With the silent search in the field it may run a few seconds over 60;
-if it does, the search shots can be shortened. The exact length is known only after recording.
+Length: exactly 2:00. The dialogue takes about 70 s; the wordless ending fills the rest, so the worship song has room.
 
 ## Closing verse card
 > "For the Son of man is come to seek and to save that which was lost."
@@ -59,6 +66,11 @@ if it does, the search shots can be shortened. The exact length is known only af
 Alternative: "What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine
 in the wilderness, and go after that which is lost, until he find it?" Luke 15:4 KJV.
 Check the wording against a KJV text before the card is rendered.
+
+## Quote card (after the verse)
+> One is never *just one* to Him.
+
+From this episode's quote pictures (`quotes.js`).
 
 ## Notes
 1. The user adds the pause marks to the dialogue; voices are recorded only after that.

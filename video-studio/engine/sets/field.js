@@ -1,14 +1,15 @@
-// The field west of the village square (episode 2, "Just Lost"), in the same
-// flat-shaded low-poly style as engine/sets/village.js and lit by its sky
-// (call village.setDusk(2) for night).
+// The field west of the farm (episode 2, "Just Lost"), built from the
+// low-poly kit in scenery.js like the farm: faceted ground, grass and trees
+// that sway in the wind. It is lit by the farm's sky (setDusk(2) for night).
 // Layout (metres, same world as the village; the square is around x 0):
 //   fence + gate   along x = GATE.x, from z -4.5 to 7.5, opening at GATE.z
 //   field          west of the fence, tall grass, a lone tree
 //   thorn bush     BUSH, the Lamb is caught at its east side (BUSH.lamb)
-//   ground         a big plane under everything so the field runs to the horizon
+//   ground         faceted terrain to the horizon, with a plain skirt under it
 // The bush's front branches (tangle) can be swung open: setTangle(0..1).
 import * as THREE from 'three';
 import { Bucket, std } from './village.js';
+import { terrain, tuft, tree, pine, bush, rock, hill, swayMesh, LP } from './scenery.js';
 import { rng } from '../kit.js';
 
 export const GATE = { x: -8.8, z: 1.0, w: 1.2 };
@@ -19,64 +20,57 @@ export function buildField(scene, { seed = 21 } = {}) {
   const solid = new Bucket();
   const glass = new Bucket();
 
-  // ---- ground beyond the village grass (sits just under the existing ground)
+  // ---- ground: the farm's faceted terrain ends at x -14; this one runs west
+  // from there to the horizon (flat where the story happens, rolling beyond)
+  const swayTree = new Bucket();   // tree crowns and bushes (wind)
+  const swayGrass = new Bucket();  // field grass (wind)
+  solid.geos.push(terrain({
+    w: 72, d: 76, cx: -50, cz: -4, cell: 1.3, seed: seed + 3, noise: 0,
+    height: (x, z) => {
+      const far = Math.max(0, Math.hypot(x + 18, z + 1) - 13);
+      const rise = Math.min(1, Math.max(0, -x - 14) / 1.5); // meets the farm ground at y 0
+      return rise * (far * 0.09 * (0.6 + 0.4 * Math.sin(x * 0.13 + z * 0.09)) + (R() - 0.5) * 0.05 * Math.min(1, 0.3 + far));
+    },
+    palette: LP.grass, colorAt: (x, z) => (Math.hypot(x + 18, z + 1) > 30 ? LP.grassFar : null), shade: 0.07,
+  }));
+  // a plain skirt far below the horizon so the ground never ends in a gap
   {
-    const g = new THREE.PlaneGeometry(170, 170, 34, 34).toNonIndexed(); g.rotateX(-Math.PI / 2); g.translate(-90, -0.06, 0);
-    const p = g.attributes.position; const h = new Map();
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), z = p.getZ(i); const k = x.toFixed(1) + ',' + z.toFixed(1);
-      // flat near the village and the field, rolling further out
-      const far = Math.max(0, Math.hypot(x + 18, z) - 22);
-      if (!h.has(k)) h.set(k, -0.06 + far * 0.05 * (0.6 + 0.4 * Math.sin(x * 0.11 + z * 0.07)) + (R() - 0.5) * 0.04 * Math.min(1, far));
-      p.setY(i, h.get(k));
-    }
-    const tones = ['#6f9450', '#6a8f4c', '#749a54', '#678b49'];
-    const cols = []; const c = new THREE.Color();
-    for (let f = 0; f < p.count / 3; f++) { c.set(tones[Math.floor(R() * tones.length)]); for (let k = 0; k < 3; k++) cols.push(c.r, c.g, c.b); }
+    const g = new THREE.PlaneGeometry(400, 400, 8, 8).toNonIndexed(); g.rotateX(-Math.PI / 2); g.translate(-60, -0.25, 0);
+    const cols = []; const c = new THREE.Color(LP.grassFar[1]);
+    for (let i = 0; i < g.attributes.position.count; i++) cols.push(c.r, c.g, c.b);
     g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); g.deleteAttribute('uv'); g.deleteAttribute('normal');
     solid.geos.push(g);
   }
   // rolling hills on the western horizon
-  for (const [x, z, r, h, col] of [[-95, -30, 30, 8, '#5d7d4a'], [-110, 15, 36, 10, '#58784a'], [-80, 45, 26, 7, '#62824e'], [-70, -60, 30, 9, '#5d7d4a']]) {
-    solid.add(new THREE.IcosahedronGeometry(r, 1), col, { pos: [x, -r + h, z], scale: [1.3, 1, 0.9], jitter: 1.4, r: R, shade: 0.03 });
-  }
+  for (const [x, z, r, h] of [[-62, -26, 18, 5.5], [-70, 12, 22, 7], [-55, 34, 16, 4.5], [-48, -48, 20, 6]]) hill(solid, x, z, r, h, R);
+  for (const [x, z, r, h] of [[-100, -20, 34, 12], [-112, 30, 38, 14], [-90, 60, 28, 9]]) hill(solid, x, z, r, h, R, { far: true });
 
-  // ---- tall grass tufts: thin three-sided blades leaning out from a centre
-  const tuft = (x, z, hgt, n = 6) => {
-    for (let i = 0; i < n; i++) {
-      const a = R() * Math.PI * 2, lean = 0.18 + R() * 0.3, hh = hgt * (0.65 + R() * 0.45);
-      solid.add(new THREE.ConeGeometry(0.022 + R() * 0.012, hh, 3), ['#5f8a3f', '#6d9848', '#557d39', '#7aa152', '#8aa65a'][Math.floor(R() * 5)],
-        { pos: [x + Math.cos(a) * 0.04, hh / 2 - 0.02, z + Math.sin(a) * 0.04], rot: [Math.sin(a) * lean, R() * 3, -Math.cos(a) * lean], r: R, shade: 0.08 });
-    }
-  };
+  // ---- tall grass, swaying; the places where people stand or walk stay clear
   const near = (x, z, [px, pz], r) => Math.hypot(x - px, z - pz) < r;
-  // keep the places where people stand or walk a little clearer
   const clear = (x, z) => near(x, z, BUSH.lamb, 0.9) || near(x, z, [-17.3, -1.5], 1.2) || (Math.abs(z - 0.2) < 0.9 && x > -16 && x < -8.5);
+  const FIELD = ['#7cb046', '#83b94b', '#6fa33f', '#8cc152', '#5f9338'];
   for (let i = 0; i < 1100; i++) {
     const x = -27 + R() * 19, z = -6 + R() * 11.5;
     if (clear(x, z)) continue;
     const d = Math.hypot(x + 17, z + 1);
-    tuft(x, z, 0.22 + R() * 0.28 + Math.min(0.25, d * 0.03));
+    tuft(swayGrass, x, z, 0.22 + R() * 0.28 + Math.min(0.25, d * 0.03), R, { n: 5, colors: FIELD });
   }
   // a few low tufts by the bush so it sits in the grass
   for (let i = 0; i < 40; i++) {
     const a = R() * Math.PI * 2, r = 0.8 + R() * 0.9;
     const x = BUSH.pos[0] + Math.cos(a) * r, z = BUSH.pos[1] + Math.sin(a) * r;
-    if (!near(x, z, BUSH.lamb, 0.55)) tuft(x, z, 0.16 + R() * 0.14, 5);
+    if (!near(x, z, BUSH.lamb, 0.55)) tuft(swayGrass, x, z, 0.16 + R() * 0.14, R, { n: 4, colors: FIELD });
   }
   // stones
-  for (const [x, z, s] of [[-15.4, -2.6, 0.2], [-20.6, -0.6, 0.26], [-13.2, 1.9, 0.16], [-22.5, -3.4, 0.32], [-17.9, 1.4, 0.14], [-11.6, -1.8, 0.18]]) {
-    solid.add(new THREE.IcosahedronGeometry(s, 0), ['#8d877d', '#7d776e', '#968f84'][Math.floor(R() * 3)], { pos: [x, s * 0.35, z], scale: [1.3, 0.7, 1], jitter: s * 0.25, r: R });
+  for (const [x, z, s] of [[-15.4, -2.6, 0.2], [-20.6, -0.6, 0.26], [-13.2, 1.9, 0.16], [-22.5, -3.4, 0.32], [-17.9, 1.4, 0.14], [-11.6, -1.8, 0.18], [-24.8, 1.2, 0.4], [-26.5, -5.2, 0.5]]) rock(solid, x, z, s, R);
+  // the lone tree behind the bush, then a ragged edge of trees and pines further off
+  tree(solid, swayTree, -21.2, -3.9, 1.15, R, { crowns: [[0, 2.0, 0, 0.9], [0.55, 2.35, 0.15, 0.6], [-0.4, 2.55, -0.1, 0.62]] });
+  for (const [x, z, s, kind] of [[-28.5, -7.5, 1.3, 'pine'], [-30.5, -4.2, 1.1, 'tree'], [-26.0, -9.6, 1.0, 'pine'], [-33.0, -9.0, 1.4, 'pine'],
+    [-31.5, 1.5, 1.2, 'tree'], [-35.0, -1.0, 1.5, 'pine'], [-24.0, -11.5, 1.2, 'tree'], [-19.5, -10.5, 1.0, 'pine'], [-15.5, -9.8, 1.15, 'tree'],
+    [-29.0, 6.5, 1.1, 'pine'], [-38.0, 4.0, 1.3, 'tree'], [-12.5, -8.8, 0.95, 'pine']]) {
+    (kind === 'pine' ? pine : tree)(solid, swayTree, x, z, s, R);
   }
-  // a lone, crooked tree behind the bush
-  {
-    const [x, z] = [-21.2, -3.9];
-    solid.add(new THREE.CylinderGeometry(0.09, 0.16, 2.0, 6, 3), '#4e3826', { pos: [x, 1.0, z], rot: [0.06, 0, -0.1], jitter: 0.05, r: R });
-    solid.add(new THREE.CylinderGeometry(0.04, 0.07, 1.0, 5), '#4e3826', { pos: [x + 0.4, 1.95, z + 0.1], rot: [0.2, 0, -0.9], jitter: 0.02, r: R });
-    for (const [dx, dy, dz, r] of [[0.1, 2.45, 0, 0.75], [0.75, 2.2, 0.15, 0.55], [-0.45, 2.3, -0.1, 0.6], [0.2, 2.9, -0.15, 0.5]]) {
-      solid.add(new THREE.IcosahedronGeometry(r, 1), ['#4f7a3c', '#5a8744', '#466f36'][Math.floor(R() * 3)], { pos: [x + dx, dy, z + dz], jitter: 0.14, r: R });
-    }
-  }
+  for (const [x, z, s] of [[-23.2, -4.6, 0.9], [-14.8, -5.2, 0.8], [-25.8, 3.2, 1.0], [-20.4, 3.6, 0.7], [-12.4, 3.4, 0.75]]) bush(swayTree, x, z, s, R);
 
   // ---- the thorn bush: a dark leafy mound with thorny canes arching out of it
   const thorny = new Bucket();
@@ -104,7 +98,7 @@ export function buildField(scene, { seed = 21 } = {}) {
   {
     const [bx, bz] = BUSH.pos;
     for (const [dx, dy, dz, r] of [[0, 0.42, 0, 0.6], [0.4, 0.3, -0.18, 0.4], [-0.5, 0.35, 0.1, 0.48], [0.1, 0.3, -0.45, 0.45], [0.3, 0.62, -0.1, 0.38], [-0.2, 0.65, 0.25, 0.36], [0.55, 0.25, -0.3, 0.32]]) {
-      thorny.add(new THREE.IcosahedronGeometry(r, 1), ['#2f4f2a', '#38592f', '#2a4626'][Math.floor(R() * 3)], { pos: [bx + dx, dy, bz + dz], scale: [1.15, 0.85, 1.1], jitter: 0.12, r: R });
+      thorny.add(new THREE.IcosahedronGeometry(r, 0), ['#2f5a2c', '#386431', '#2a4f27'][Math.floor(R() * 3)], { pos: [bx + dx, dy, bz + dz], scale: [1.15, 0.85, 1.1], jitter: 0.12, r: R });
     }
     for (let i = 0; i < 9; i++) {
       const a = (i / 9) * Math.PI * 2 + R() * 0.3, r = 0.75 + R() * 0.35;
@@ -162,6 +156,8 @@ export function buildField(scene, { seed = 21 } = {}) {
   const group = new THREE.Group();
   group.add(solid.mesh(std()));
   group.add(thorny.mesh(std()));
+  group.add(swayMesh(swayTree, { amp: 0.06, freq: 1.1, base: 0.15, span: 3.2 }));
+  group.add(swayMesh(swayGrass, { amp: 0.05, freq: 1.7, base: 0.0, span: 0.6, cast: false }));
   const glassMat = std({ emissive: new THREE.Color('#ffcf7a'), emissiveIntensity: 1.8, roughness: 0.4 });
   group.add(glass.mesh(glassMat, { cast: false }));
   scene.add(group);
