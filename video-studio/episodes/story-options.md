@@ -103,3 +103,57 @@ Hook: "Jesus, if I stop... everything falls apart."
 Verse: "Come unto me, all ye that labour and are heavy laden, and I will give you rest." Matthew 11:28 KJV
 Alternative: 1 Peter 5:7 KJV.
 New to build: baskets and spilling apples. Visual gags: Sparrow helps by carrying a single berry, and the Lamb carries a small bag in its mouth.
+
+# More options (short pitches; full dialogue gets written for the one picked)
+
+## 6. "Just Lost"
+Hook: "Jesus, it's just one lamb..."
+At dusk the Lamb is missing. Jesus leaves everyone to search the dark field. Clay doesn't understand why Jesus would go after one.
+Key lines: CLAY: "It's just one lamb." JESUS: "One is never just one to Me."
+Ending: Jesus carries the Lamb home on His shoulders. CLAY: "Would You have come looking for me too?" JESUS: "I already did."
+Verse: "For the Son of man is come to seek and to save that which was lost." Luke 19:10 KJV
+Voices: existing only.
+
+## 7. "Just a Scarf"
+Hook: "Jesus, why are You crying too?"
+The Neighbor sits alone holding the scarf her grandmother made her, the one she always wears; her grandmother has died. Clay doesn't know what to say.
+Key lines: CLAY: "Jesus, I don't know what to say to her." JESUS: "You don't have to say anything. Just stay."
+Ending: Jesus sits with her and cries with her (John 11:35).
+Verse: "Blessed are they that mourn: for they shall be comforted." Matthew 5:4 KJV
+Voices: existing only.
+
+## 8. "Just Forgotten"
+Hook: "Jesus, does anyone even see me?"
+Clay has a hard day and nobody notices: the Neighbor is busy, Sparrow is singing, the Lamb is asleep.
+Key lines: CLAY: "Nobody even saw me today." JESUS: "I saw you. All day. I could never forget you. Look at My hands."
+Verse: "Behold, I have graven thee upon the palms of my hands; thy walls are continually before me." Isaiah 49:16 KJV
+Voices: existing only.
+
+## 9. "Just Too Late"
+Hook: "Jesus... is it too late to come back?"
+Clay has stayed away from the wall where they used to sit with Jesus, ashamed. One evening Clay walks past, and Jesus is still there.
+Key lines: CLAY: "You're still here? After all this time?" JESUS (patting the empty spot): "I saved your seat."
+Verse: "Draw nigh to God, and he will draw nigh to you." James 4:8 KJV (first sentence of the verse)
+Voices: existing only.
+
+## 10. "Just Grumpy" (light, funny)
+Hook: "Jesus, everything is going wrong today."
+Puddles, Sparrow singing too loud, the Lamb chewing Clay's hat. Jesus dares Clay to name three good things before sunset.
+Key line: CLAY (giving in): "Fine. One... the sunset is pretty."
+Verse: "In every thing give thanks: for this is the will of God in Christ Jesus concerning you." 1 Thessalonians 5:18 KJV
+Voices: existing only.
+
+## 11. "Just Worried"
+Hook: "Jesus, what if there isn't enough?"
+Clay's roof leaks and Clay can't afford to fix it, so Clay can't sleep. Jesus points at Sparrow eating the seeds the Neighbor scattered.
+Key line: JESUS: "Did he worry about breakfast? Your Father fed him. Bring Me today, and let Me hold tomorrow."
+Ending: the Neighbor turns up with a ladder to help fix the roof.
+Verse: "Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?" Matthew 6:26 KJV
+Voices: existing only.
+
+## 12. "Just Sorry"
+Hook: "Jesus, why should I forgive him?"
+Sparrow laughed at Clay's crack in front of everyone. Now he says sorry, and Clay doesn't want to forgive him.
+Key line: JESUS: "Forgiving him doesn't mean it didn't hurt. It means you stop carrying it."
+Verse: "And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you." Ephesians 4:32 KJV
+Voices: Sparrow needs a new voice.
