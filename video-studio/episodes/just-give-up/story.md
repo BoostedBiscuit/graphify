@@ -129,8 +129,8 @@ Episode 2 (all three voices on the expressive v3 model):
 9   CLAY:      [determined] Okay...  One more time.
 10  CLAY:      [frustrated] That's it!  I quit!
 11  NEIGHBOR:  [surprised] Already?  You've only tried three times!
-12  CLAY:      [sadly] I'll never get it right...
-               I'm just no good at this.
+12  CLAY:      [sadly] I'll never...  get it right.
+               I'm just...  no good at this.
 13  JESUS:     [gently] How many times did you fall...  when you were learning to walk?
 14  CLAY:      [quietly] A lot?
 15  JESUS:     [warmly] And I never once...
@@ -138,7 +138,7 @@ Episode 2 (all three voices on the expressive v3 model):
 16  CLAY:      [softly] But everyone saw me fall.
 17  JESUS:     [gently] They saw you try.
                That's the brave part.
-18  CLAY:      [worried] But what if it falls again?
+18  CLAY:      [worried] But what if...  it falls again?
 19  JESUS:     [warmly] Then we'll pick it up again...  Together.
 20  JESUS:     [cheerful] Come on!  This time...  I'll run with you.
 21  CLAY:      [excited] It's going up!  It's... really flying!
@@ -151,25 +151,23 @@ Episode 2 (all three voices on the expressive v3 model):
                I'll never let go of you.
 ```
 
+Recorded (`out/just-give-up/voice/`, timing in `timing.json`). Lines 12 and 18 came out rushed, so they got an extra
+pause each (shown above) and were recorded again; line 24 is the calmest of three takes. The episode runs about 2:15
+with the verse and quote cards (the dialogue ends at about 1:55).
+
 The voice reads most cues well, but some may come out differently than intended (a `[gasps]` or `[laughs]` can be
 small or big); any that don't work get changed when the lines are recorded.
 
-## Closing verse card (choose one)
+## Closing verse card (the user's pick)
 > "Though he fall, he shall not be utterly cast down: for the LORD upholdeth him with his hand."
 > Psalm 37:24 KJV
 
-Suggested, because it matches the ending (He holds on to us). The verse from the pitch:
-
-> "For a just man falleth seven times, and riseth up again"
-> Part of Proverbs 24:16 KJV
-
 Check the wording against a printed KJV before the card is rendered.
 
-## Quote card (after the verse), choose one
-Written for the page, no attribution:
-- "You don't have to be good at it. *Just don't let go* of Him."
-- "He never once thought you should *quit*."
-- "Every time you fall, He's *already reaching* for your hand."
+## Quote card, after the verse (the user's pick)
+> You don't have to be good at it. *Just don't let go* of Him.
+
+Written for the page, no attribution.
 
 ## New to build
 1. A hilltop above the farm in daylight: the farm set already has hills, the barn and the windmill; this needs a
