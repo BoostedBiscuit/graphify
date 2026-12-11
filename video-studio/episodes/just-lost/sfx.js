@@ -28,7 +28,6 @@ export const sounds = {
   lantern: { id: 'epidemic_sound:c3542b7c-c562-4a45-9023-7a8f6febf49e', title: 'Metal, Handle, Lantern, Squeaks, Moves' },
   cloth:   { id: 'epidemic_sound:b4ef65b4-509b-4d51-9d3f-4c4f5f6cebce', title: 'Cloth, Movement, Cotton, Varied Movement' },
   flock:   { id: 'epidemic_sound:a6b7499d-c024-4af8-86ae-1c95927448af', title: 'Ambience, Farm, Sheep & Lambs, Distant, Near' },
-  door:    { id: 'epidemic_sound:9eea8935-be62-47ab-805b-9b4b78e01112', title: 'Doors, Wood, Barn, Mic Close, Metal Hinges, Squeaky, Close, Push, Exterior' },
 };
 
 // clean single steps, picked from the recordings' envelopes: [from, len] seconds
@@ -48,14 +47,14 @@ export function cues(S) {
   // worship music starts clean.
   // The flock in the barn is a bed too (ducked under the lines): the sparse
   // stretches of the recording, a bleat every few seconds, in the yard until
-  // the cut to the field and again from home until they are asleep.
+  // the cut to the field and again from home until the verse card.
   const field0 = B.fieldNight.start, home = B.home.start, bedEnd = S.verse.in + 1.0;
   add({ snd: 'village', bed: true, at: 0, from: 12.0, len: field0 + 0.3, lufs: -34, tame: 10, fadeIn: 0.4, fadeOut: 0.6, curve: 'power' });
   add({ snd: 'night', bed: true, at: field0 - 0.3, from: 20.0, len: home - field0 + 0.6, lufs: -32, tame: 10, fadeIn: 0.6, fadeOut: 0.9, curve: 'power' });
   add({ snd: 'village', bed: true, at: home - 0.3, from: 60.0, len: bedEnd - home + 0.3, lufs: -35, tame: 10, fadeIn: 0.9, fadeOut: 2.6, curve: 'power' });
   add({ snd: 'flock', bed: true, at: 0, from: 100.0, len: field0 + 0.3, peak: -34, pan: -0.3, fadeIn: 0.2, fadeOut: 0.6, curve: 'power' });
-  // home: they greet the Lamb, then murmur and go quiet as they lie down (settle)
-  add({ snd: 'flock', bed: true, at: home - 0.3, from: 124.0, len: B.stars.start - home + 0.3, peak: -35, pan: -0.3, fadeIn: 0.6, fadeOut: 1.5, curve: 'power' });
+  // home: they greet the Lamb and murmur on, fading with the farm ambience
+  add({ snd: 'flock', bed: true, at: home - 0.3, from: 124.0, len: bedEnd - home + 0.3, peak: -35, pan: -0.3, fadeIn: 0.6, fadeOut: 2.6, curve: 'power' });
 
   // ---- 2 jesusLantern: He lifts the lantern (LANTERN_UP blends in over local 0.3..1.1)
   add({ snd: 'lantern', at: B.jesusLantern.start + 0.35, from: 1.85, len: 0.65, peak: -31, pan: 0.2, fadeIn: 0.02, fadeOut: 0.15 });
@@ -72,7 +71,8 @@ export function cues(S) {
 
   // ---- 7 fieldNight: a far owl as we arrive; they walk in through the grass
   // (Jesus 0.8 m, Clay 0.9 m, both ease.out), He lifts the lantern high (local
-  // 0.9..1.5), calls, and the lost lamb answers faintly from the bush.
+  // 0.9..1.5), calls, and the lost lamb, hidden deep in the bush, answers
+  // faintly; the bush stirs (episode.js shakes it from 0.12 s after the line).
   {
     const b = B.fieldNight;
     add({ snd: 'owl', at: b.start + 0.1, from: 2.1, len: 1.3, lufs: -38, pan: -0.5, fadeIn: 0.05, fadeOut: 0.3 });
@@ -82,9 +82,11 @@ export function cues(S) {
     grass(b.start + unOut(0.57 / 0.9) * 1.3, -31, 0.3);
     add({ snd: 'lantern', at: b.start + 0.92, from: 3.2, len: 0.6, peak: -32, pan: -0.15, fadeIn: 0.02, fadeOut: 0.15 });
     add({ snd: 'lamb', at: lineIn('fieldNight').end + 0.12, from: 5.92, len: 0.8, peak: -31, pan: -0.45, fadeIn: 0.02, fadeOut: 0.2 });
+    add({ snd: 'rustle', at: lineIn('fieldNight').end + 0.2, from: 2.7, len: 0.6, peak: -37, pan: -0.45, fadeIn: 0.05, fadeOut: 0.2 });
   }
 
-  // ---- 8 thorns: the lamb struggles in the canes (local 0..1.0); Jesus steps up
+  // ---- 8 thorns: the bush shakes as the hidden lamb struggles (local 0..1.5)
+  // and its face peeks out; Jesus steps up
   {
     const b = B.thorns;
     add({ snd: 'rustle', at: b.start + 0.05, from: 5.9, len: 0.6, peak: -28, fadeIn: 0.02, fadeOut: 0.15 });
@@ -151,11 +153,6 @@ export function cues(S) {
 
   // ---- 17 final: one last happy bleat after "And I'll be there."
   add({ snd: 'lamb', at: lineIn('final').end + 0.1, from: 47.32, len: 0.7, peak: -31, pan: -0.25, fadeIn: 0.02, fadeOut: 0.15 });
-
-  // ---- 19 stars: off to the left, the barn door is pushed shut for the night
-  // (the doors are drawn shut from this shot on; the creak runs 0.1..1.8 s of
-  // the recording, the close lands at about 2.3 s)
-  add({ snd: 'door', at: B.stars.start + 0.3, from: 0.1, len: 2.9, peak: -35, pan: -0.6, fadeIn: 0.05, fadeOut: 0.5 });
 
   return out;
 }

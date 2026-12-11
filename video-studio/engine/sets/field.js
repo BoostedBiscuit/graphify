@@ -104,6 +104,13 @@ export function buildField(scene, { seed = 21 } = {}) {
       const a = (i / 9) * Math.PI * 2 + R() * 0.3, r = 0.75 + R() * 0.35;
       cane(thorny, [bx + Math.cos(a) * 0.25, 0.25 + R() * 0.3, bz + Math.sin(a) * 0.25], [bx + Math.cos(a) * r, 0.05 + R() * 0.25, bz + Math.sin(a) * r], [Math.cos(a) * 0.1, 0.55 + R() * 0.3, Math.sin(a) * 0.1], 0.016);
     }
+    { // a low clump on the east side, so the Lamb hiding inside is hidden down to the ground
+      // (its own random numbers, so the rest of the field stays as it was)
+      const R2 = rng(41);
+      for (const [dx, dy, dz, r] of [[0.42, 0.14, 0.12, 0.3], [0.3, 0.12, 0.42, 0.26]]) {
+        thorny.add(new THREE.IcosahedronGeometry(r, 0), '#2f5a2c', { pos: [bx + dx, dy, bz + dz], scale: [1.15, 0.85, 1.1], jitter: 0.12, r: R2 });
+      }
+    }
     for (let i = 0; i < 16; i++) { // dark red berries
       const a = R() * Math.PI * 2, el = R() * 1.1, r = 0.55 + R() * 0.15;
       thorny.add(new THREE.IcosahedronGeometry(0.028, 0), '#7e1f2a', { pos: [bx + Math.cos(a) * Math.cos(el) * r, 0.4 + Math.sin(el) * r * 0.7, bz + Math.sin(a) * Math.cos(el) * r], r: R });
@@ -122,7 +129,7 @@ export function buildField(scene, { seed = 21 } = {}) {
     tangle.position.set(lx - 0.5, 0, lz - 0.32);
   }
   scene.add(tangle);
-  function setTangle(open) { tangle.rotation.y = open * 1.25; }
+  function setTangle(open, wiggle = 0) { tangle.rotation.set(wiggle * 0.5, open * 1.25 + wiggle, 0); }
 
   // ---- fence with a gate, two lanterns on the gate posts
   {
@@ -155,7 +162,15 @@ export function buildField(scene, { seed = 21 } = {}) {
 
   const group = new THREE.Group();
   group.add(solid.mesh(std()));
-  group.add(thorny.mesh(std()));
+  // the bush on a pivot at its foot, so it can shake (something caught inside)
+  const bushPivot = new THREE.Group(); bushPivot.position.set(BUSH.pos[0], 0, BUSH.pos[1]);
+  const bushMesh = thorny.mesh(std()); bushMesh.position.set(-BUSH.pos[0], 0, -BUSH.pos[1]);
+  bushPivot.add(bushMesh); group.add(bushPivot);
+  // shake(k, t): k 0..1 how hard, t the time (a quick, uneven rustle)
+  function shake(k, t) {
+    bushPivot.rotation.set(k * 0.035 * Math.sin(t * 23), 0, k * 0.03 * Math.sin(t * 17 + 1.3));
+    bushPivot.scale.setScalar(1 + k * 0.012 * Math.sin(t * 29));
+  }
   group.add(swayMesh(swayTree, { amp: 0.06, freq: 1.1, base: 0.15, span: 3.2 }));
   group.add(swayMesh(swayGrass, { amp: 0.05, freq: 1.7, base: 0.0, span: 0.6, cast: false }));
   const glassMat = std({ emissive: new THREE.Color('#ffcf7a'), emissiveIntensity: 1.8, roughness: 0.4 });
@@ -186,5 +201,5 @@ export function buildField(scene, { seed = 21 } = {}) {
   }
   scene.add(flies);
 
-  return { group, tangle, setTangle, flies, gateLight, BUSH, GATE };
+  return { group, tangle, setTangle, shake, flies, gateLight, BUSH, GATE };
 }

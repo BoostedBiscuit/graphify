@@ -92,8 +92,6 @@ export function build({ kit, chars, camera, sched, renderer }) {
   // home at the barn (night): the Neighbor kneels in front of the door, facing us;
   // the Lamb runs into her arms with its back to the camera
   const H = { jesus: [-1.25, 0.3], clay: [-1.8, 0.48], nb: [-2.55, 0.5], lambDrop: [-1.95, 0.8], lambHug: [-2.5, 0.86] };
-  // the quiet ending: the Lamb asleep in its spot, the Neighbor behind it; Jesus and Clay on the wall
-  const END = { lamb: [NEST[0], NEST[1] + 0.1], nb: [NEST[0] + 0.05, NEST[1] - 0.6], clay: [0.55, -0.02], jesus: [1.22, -0.02] };
 
   // ------------------------------------------------------------------ shots
   // Two kinds of shot, cut between for variety (found with tools/frameshot.mjs,
@@ -112,17 +110,19 @@ export function build({ kit, chars, camera, sched, renderer }) {
     // from the west end of the path: Jesus walks toward us, Clay calls after Him
     gate: { from: [-6.77, 1.44, 3.31], look: [-1.14, 0.23, 0.55], fov: 44, push: 0.03 },
     fieldNight: { from: [-11.05, 1.61, 5.47], look: [-15.71, 0.21, -1.33], fov: 44, push: 0.04 },
-    thorns: { from: [-14.83, 1.49, 2.69], look: [-17.0, 0.5, -1.32], fov: 44, push: 0.04 },
-    jesusKneels: { from: [-17.48, 1.26, 2.13], look: [-17.68, 0.27, -1.66], fov: 42, push: 0.06 },
+    thorns: { from: [-14.83, 1.49, 2.69], look: [-17.15, 0.5, -1.32], fov: 44, push: 0.04 },
+    jesusKneels: { from: [-17.63, 1.26, 2.13], look: [-17.83, 0.27, -1.66], fov: 42, push: 0.06 },
     clayPuzzled: { from: [-20.45, 1.36, 3.2], look: [-17.36, 0.18, -1.36], fov: 44, push: 0.05 },
     carry: { from: [-14.61, 1.44, 1.97], look: [-17.29, 0.47, -1.39], fov: 44, push: 0.04 },
     // walkHome .. twoShotWalk follow the walkers: computed in shotFor()
     home: { from: [0.18, 1.53, 5.31], look: [-1.98, 0.49, 0.61], fov: 46, push: 0.03 },
     final: { from: [-2.8, 1.3, 2.73], look: [-1.5, 1.16, 0.42], fov: 40, push: 0.03 },
-    settle: { from: [-2.4, 1.55, 3.2], look: [-2.85, 0.3, -2.4], fov: 56, push: 0.06 },
-    stars: { from: [0.91, 1.07, 4.12], look: [0.96, 0.37, 0.22], fov: 44, push: 0.03 },
-    // pulls back and up: they stay whole in the lower half, the verse and the quote sit in the sky
-    sky: { from: [0.75, 1.2, 6.3], to: [0.45, 1.5, 8.6], look: [0.75, 1.45, 0.0], lookTo: [0.45, 2.6, 0.0], fov: 52, fovTo: 50 },
+    // straight after the last line the camera cranes up and back from the group at the
+    // barn door (most of the move in the first ~5 s, then a slow drift) until it is
+    // above the roof: they stay whole in the lower half, the verse and the quote sit
+    // in the night sky (the windmill stays off to the left, out from behind the text)
+    sky: { from: [-1.06, 1.6, 6.54], to: [-0.44, 5.2, 11.0], look: [-1.9, 1.9, 0.6], lookTo: [-1.9, 3.75, 0.6], fov: 46,
+      ease: (u) => 0.88 * ease.inOut(Math.min(1, u / 0.26)) + 0.12 * u },
   };
   const CROP = Object.fromEntries(['nine', 'jesusLantern', 'clayWorried', 'jesusClose', 'jesusDown', 'clayStops', 'final'].map((k) => [k, 'waist']));
 
@@ -174,6 +174,11 @@ export function build({ kit, chars, camera, sched, renderer }) {
   }
   const LAMB_SITTING = { ...RELAX, ...sitPose(lamb, 0.05 / LS, { spread: 0.12 }), torso: [0.12, 0, 0], shoulderL: [-0.4, 0, 0.3], shoulderR: [-0.4, 0, -0.3], elbowL: [-0.9, 0, 0], elbowR: [-0.9, 0, 0] };
   const LAMB_YAW = yawTo(BUSH.lamb, F.jesusKneel);
+  const LAMB_TUCKED = { ...LAMB_SITTING, ...sitPose(lamb, 0.05 / LS, { spread: 0.12, tuck: 1.1 }) }; // legs folded under
+  // the Lamb is hidden in the thorn bush: deep inside while Jesus calls, its head
+  // peeks out when Clay spots it, and it comes out (to BUSH.lamb) as Jesus draws the canes aside
+  const HIDE = { deep: [BUSH.pos[0] + 0.15, BUSH.pos[1] + 0.05], peek: [BUSH.pos[0] + 0.34, BUSH.pos[1] + 0.28] };
+  HIDE.peekYaw = yawTo(HIDE.peek, F.clayPoint) - 0.25; HIDE.headPitch = -0.15; HIDE.lean = 0.55;
   function lambAtBush(extra = {}) { place(lamb, BUSH.lamb[0], BUSH.lamb[1], LAMB_YAW); lamb.pose({ ...LAMB_SITTING, ...extra }); lamb.root.updateMatrixWorld(true); }
   const NB_KNEEL = () => ({ ...RELAX, head: [0.1, 0, 0], ...kneelPose(nb), torso: [0.12, 0, 0], shoulderL: [-0.7, 0.3, 0.55], elbowL: [-0.4, 0, 0], shoulderR: [-0.7, -0.3, -0.55], elbowR: [-0.4, 0, 0] });
   function nbHomeBase() { place(nb, H.nb[0], H.nb[1], yawTo(H.nb, H.lambHug)); const p = NB_KNEEL(); nb.pose(p); nb.root.updateMatrixWorld(true); return p; }
@@ -221,20 +226,12 @@ export function build({ kit, chars, camera, sched, renderer }) {
           p.headPitch = lerp(p.headPitch, -0.05, k); p.neckUp = lerp(p.neckUp || 0, 0.1, k);
           p.headYaw = lerp(p.headYaw, lookAt(s, b === 'nine' ? Y.nb : Y.clayStand), k);
         }
-      } else if (b === 'home' || b === 'final') {
-        // the little one is back: they look, some hop, tails wag
+      } else {
+        // home: the little one is back: they look, some hop, tails wag
         const k = b === 'home' ? ease.inOut(seg(local, 0.6 + (i % 4) * 0.12, 1.2 + (i % 4) * 0.12)) : 1;
         p.headYaw = lerp(p.headYaw, lookAt(s, H.lambHug, 1.1), k); p.headPitch = lerp(p.headPitch, -0.12, k);
         p.earUp = lerp(0.35, 0.85, k); p.tail = k;
         if (i % 3 === 1) p.bob = k * Math.max(0, Math.sin(t * 7.5 + ph)) * 0.07 * (b === 'home' ? 1 : 0.4);
-      } else {
-        // the quiet ending: one by one they fold down into the straw and close their eyes
-        const t0 = b === 'settle' ? beat.start : B.settle.start;
-        const lie = ease.inOut(seg(t - t0, 0.6 + i * 0.4, 2.0 + i * 0.4));
-        p.lie = lie; p.headPitch = lerp(p.headPitch, 0.35, lie); p.neckUp = lerp(0, -0.25, lie); p.earUp = lerp(0.35, 0.0, lie);
-        p.headYaw *= 1 - lie * 0.7;
-        const sleep = seg(t - t0, 2.2 + i * 0.4, 2.8 + i * 0.4);
-        p.blink = Math.max(p.blink, sleep);
       }
       s.pose(p);
     }
@@ -242,26 +239,32 @@ export function build({ kit, chars, camera, sched, renderer }) {
 
   // ------------------------------------------------------------------ update
   function update(ctx) {
-    const { t, beat, local, u } = ctx;
+    const { t, u } = ctx;
+    // the closing sky shot (verse and quote cards) holds the last moment at the barn
+    // door: everyone carries on as at the end of 'final', only the camera moves away
+    const sky = ctx.beat.shot === 'sky';
+    const beat = sky ? B.final : ctx.beat, local = sky ? t - B.final.start : ctx.local;
     const b = beat.shot;
     const night = beat.index >= FIELD0;
     const fieldNow = beat.index >= FIELD0 && beat.index < HOME;
-    const ending = beat.index > idx('final');
 
-    kit.shot(camera, shotFor(beat, t), u);
-    set.setShadowFocus(...(fieldNow ? [-16.6, -1.0] : b === 'settle' ? [-2.8, -2.4] : (b === 'stars' || b === 'sky') ? [0.6, 0.2] : beat.index >= HOME ? [-1.8, 0.2] : [-0.4, 0.1]));
+    kit.shot(camera, shotFor(ctx.beat, t), u);
+    set.setShadowFocus(...(fieldNow ? [-16.6, -1.0] : beat.index >= HOME ? [-1.8, 0.2] : [-0.4, 0.1]));
     set.setDusk(night ? 2 : lerp(0.82, 1.0, seg(t, 0, B.gate.end)));
-    // the barn is shut for the night once the flock is asleep
-    const shut = b === 'stars' || b === 'sky';
-    set.doors[0].rotation.y = shut ? 0 : -3.0; set.doors[1].rotation.y = shut ? 0 : 3.0;
-    if (shut) set.barnLight.intensity = 1.2;
+    set.doors[0].rotation.y = -3.0; set.doors[1].rotation.y = 3.0; // open
     renderer.toneMappingExposure = night ? 1.2 : 1.0;
     camera.getWorldDirection(_dir);
     fill.position.copy(camera.position).add(V(0, 0.6, 0));
     fill.target.position.copy(camera.position).addScaledVector(_dir, 4);
     fill.intensity = night ? 0.6 : 0.15;
-    field.flies.userData.on = fieldNow || ending ? 1 : 0;
-    field.setTangle(beat.index < idx('jesusKneels') ? 0 : b === 'jesusKneels' ? ease.inOut(seg(local, 0.35, 1.3)) : 1);
+    field.flies.userData.on = fieldNow ? 1 : 0;
+    // the bush shakes: a little when the hidden Lamb answers Jesus's call (its bleat
+    // comes 0.12 s after the line), hard while it struggles as Clay spots it
+    let shakeK = 0;
+    if (b === 'fieldNight') { const e = lineOf('fieldNight').end - beat.start + 0.12; shakeK = 0.6 * Math.sin(seg(local, e, e + 0.8) * PI); }
+    if (b === 'thorns') shakeK = 1 - ease.inOut(seg(local, 0.8, 1.5));
+    field.shake(shakeK, t);
+    field.setTangle(beat.index < idx('jesusKneels') ? 0 : b === 'jesusKneels' ? ease.inOut(seg(local, 0.35, 1.3)) : 1, shakeK * 0.05 * Math.sin(t * 21));
     flockUpdate(t, beat, local);
 
     // ======================= JESUS
@@ -361,19 +364,6 @@ export function build({ kit, chars, camera, sched, renderer }) {
         carrying = b === 'home' && local < 0.55;
         if (b === 'home') p.head = [0.12, lerp(-0.6, 0.15, ease.inOut(seg(local, 1.0, 1.8))), 0];
         else p.head = [0.12, 0.25, 0.03];
-      } else if (b === 'settle') {
-        holds = null; jesus.root.visible = false; // outside, out of this shot
-        place(jesus, 0.9, 1.6, 0);
-      } else { // stars, sky: sitting on the wall beside Clay, under the stars
-        holds = null;
-        place(jesus, END.jesus[0], END.jesus[1], 0);
-        p = { ...RELAX, ...SIT_JESUS, torso: [0.0, 0, 0], shoulderL: [-0.1, 0, 0.16], shoulderR: [-0.1, 0, -0.16], elbowL: [-0.35, 0, 0], elbowR: [-0.35, 0, 0] };
-        const tt = b === 'stars' ? local : B.stars.dur + local;
-        // points up at the stars for Clay, then rests His hand
-        const pt = ease.inOut(seg(tt, 1.6, 2.4)) * (1 - ease.inOut(seg(tt, 5.6, 6.4)));
-        p.shoulderL = [lerp(-0.1, -2.35, pt), lerp(0, 0.1, pt), lerp(0.16, 0.25, pt)]; p.elbowL = [lerp(-0.35, -0.15, pt), 0, 0];
-        p.head = [lerp(0.05, -0.45, ease.inOut(seg(tt, 0.8, 1.8))), lerp(0, 0.25, ease.inOut(seg(tt, 6.0, 7.0))), 0];
-        expr = 'happy';
       }
       if (carrying) {
         p = withIdle(p, id, 0.6);
@@ -477,17 +467,6 @@ export function build({ kit, chars, camera, sched, renderer }) {
         p.head = [-0.3, 0.1, 0]; expr = 'happy';
         if (b === 'home') expr = local < 1.6 ? 'joy' : 'happy';
         if (b === 'final') { p.head = [-0.15, -0.15, 0.04]; }
-      } else if (b === 'settle') {
-        clay.root.visible = false; place(clay, 0.4, 1.8, 0);
-      } else { // stars, sky
-        place(clay, END.clay[0], END.clay[1], 0);
-        p = { ...RELAX, ...SIT_CLAY, torso: [0.05, 0, 0], shoulderL: [-0.1, 0, 0.18], shoulderR: [-0.1, 0, -0.18], elbowL: [-0.3, 0, 0], elbowR: [-0.3, 0, 0] };
-        const tt = b === 'stars' ? local : B.stars.dur + local;
-        const up = ease.inOut(seg(tt, 2.0, 3.0));
-        const lean = ease.inOut(seg(tt, 6.4, 7.6));
-        p.head = [lerp(0.0, -0.55, up), lerp(0.35, 0.15, up) + lean * 0.35, lean * -0.12]; p.torso = [0.05, 0, -lean * 0.1];
-        expr = tt > 3.0 ? 'happy' : 'calm';
-        if (tt > 8.0) expr = 'closed';
       }
       p = withIdle(p, id);
       clay.pose(p);
@@ -498,10 +477,8 @@ export function build({ kit, chars, camera, sched, renderer }) {
     // ======================= LANTERN
     {
       lantern.setLit(1, t);
-      lantern.root.visible = b !== 'settle';
       if (jesusP.holds === 'lantern') lantern.hold(grip(jesus, 'L'), jesus.root.rotation.y);
       else if (clayHolds) lantern.hold(grip(clay, 'R', 0.04), clay.root.rotation.y);
-      else if (b === 'stars' || b === 'sky') lantern.hold(V(0.12, SEAT + 0.22, -0.04), 0.3); // set down on the wall
       else lantern.hold(V(F.lanternGround[0], 0.31, F.lanternGround[1]), 0.4);
     }
 
@@ -509,17 +486,23 @@ export function build({ kit, chars, camera, sched, renderer }) {
     {
       const id = idle(lamb, t, { seed: 19 });
       let p = { ...RELAX }; let expr = 'sad';
-      lamb.root.visible = beat.index >= FIELD0 && !(b === 'stars' || b === 'sky');
+      lamb.root.visible = beat.index >= FIELD0;
       const SITTING = LAMB_SITTING, lambYaw = LAMB_YAW;
       if (b === 'fieldNight' || b === 'thorns') {
-        place(lamb, BUSH.lamb[0], BUSH.lamb[1], lambYaw);
+        // curled up deep in the bush, then (thorns) its head pushes out of the leaves
+        // (turned toward Clay as it peeks, so its face is the part that shows)
+        const peek = b === 'thorns' ? ease.inOut(seg(local, 0.25, 0.75)) : 0;
+        place(lamb, lerp(HIDE.deep[0], HIDE.peek[0], peek), lerp(HIDE.deep[1], HIDE.peek[1], peek), lerp(lambYaw, HIDE.peekYaw, peek));
         const struggle = b === 'thorns' ? Math.sin(t * 9) * 0.08 * (1 - seg(local, 1.0, 1.6)) : 0;
-        p = { ...SITTING, head: [0.35, 0.2 + struggle, 0.1], torso: [0.15, struggle, 0] };
+        p = { ...LAMB_TUCKED, head: [lerp(0.55, HIDE.headPitch, peek), 0.2 * (1 - peek) + struggle, 0.1 * (1 - peek)], torso: [lerp(0.45, HIDE.lean, peek), struggle, 0] };
         expr = 'sad';
-        if (b === 'thorns') { const look = ease.inOut(seg(local, 1.2, 1.8)); p.head = [lerp(0.35, -0.1, look), lerp(0.2, 0, look), 0]; expr = look > 0.5 ? 'surprised' : 'sad'; }
+        if (b === 'thorns') { const look = ease.inOut(seg(local, 1.2, 1.8)); expr = look > 0.5 ? 'surprised' : 'sad'; }
       } else if (b === 'jesusKneels' || b === 'clayPuzzled') {
-        place(lamb, BUSH.lamb[0], BUSH.lamb[1], lambYaw);
-        p = { ...SITTING, head: [-0.12, 0, 0.12 * ease.inOut(seg(local, 1.4, 2.0))], torso: [0.05, 0, 0] };
+        // comes out of the bush as the canes swing open (local 0.35..1.3), with a little hop
+        const out = b === 'jesusKneels' ? ease.inOut(seg(local, 0.45, 1.3)) : 1;
+        place(lamb, lerp(HIDE.peek[0], BUSH.lamb[0], out), lerp(HIDE.peek[1], BUSH.lamb[1], out), lambYaw);
+        lamb.root.position.y += 0.06 * Math.sin(out * PI);
+        p = { ...mixPose(LAMB_TUCKED, SITTING, out), head: [-0.12, 0, 0.12 * ease.inOut(seg(local, 1.4, 2.0))], torso: [0.05, 0, 0] };
         expr = b === 'jesusKneels' ? (local > 1.6 ? 'happy' : 'worried') : 'happy';
       } else if (b === 'carry') {
         const lift = ease.inOut(seg(local, 0.1, 0.8));
@@ -566,15 +549,9 @@ export function build({ kit, chars, camera, sched, renderer }) {
           expr = 'joy';
           if (b === 'final') expr = 'closed';
         }
-      } else if (b === 'settle') {
-        // asleep in its own spot in the straw, facing us
-        place(lamb, END.lamb[0], END.lamb[1], 0.15);
-        const nod = ease.inOut(seg(local, 1.0, 3.0));
-        p = { ...SITTING, head: [lerp(0.05, 0.4, nod), 0.1, lerp(0, 0.18, nod)], torso: [lerp(0.08, 0.2, nod), 0, 0] };
-        expr = local > 2.2 ? 'closed' : 'calm';
       }
       lamb.pose(withIdle(p, id));
-      face(lamb, expr, b === 'settle' ? 0 : id.blink, 0);
+      face(lamb, expr, id.blink, 0);
     }
 
     // ======================= NEIGHBOR
@@ -582,7 +559,7 @@ export function build({ kit, chars, camera, sched, renderer }) {
       const talk = ctx.talk('NEIGHBOR'); const id = idle(nb, t, { seed: 11, talk: talk * 0.6 });
       const stand = { ...RELAX, head: [0.0, 0, 0] };
       let p = { ...stand }; let expr = 'worried';
-      nb.root.visible = !fieldNow && b !== 'stars' && b !== 'sky';
+      nb.root.visible = !fieldNow;
       const clasp = { shoulderL: [-0.45, -0.3, 0.05], elbowL: [-1.3, 0, 0], shoulderR: [-0.45, 0.3, -0.05], elbowR: [-1.3, 0, 0] };
       if (beat.index <= idx('gate')) {
         const flockC = [-2.85, -2.4];
@@ -643,18 +620,6 @@ export function build({ kit, chars, camera, sched, renderer }) {
           expr = hugK > 0.5 ? 'closed' : 'joy';
           if (b === 'final') expr = local > 3 ? 'happy' : 'closed';
         }
-      } else if (b === 'settle') {
-        // kneels behind the sleeping Lamb and strokes its head
-        place(nb, END.nb[0], END.nb[1], 0);
-        const kn = NB_KNEEL();
-        p = { ...kn, ...clasp, head: [0.45, 0, 0.08] };
-        nb.pose(p); nb.root.updateMatrixWorld(true); lamb.root.updateMatrixWorld(true);
-        const top = lamb.bones.head.localToWorld(V(0, 0.22, -0.02));
-        const r = reach(nb, p, 'R', [top.x, top.y, top.z], { key: 'stroke', tip: 0.06, guess: [-1.0, 0.0, -0.2, -1.0, 0] });
-        const k = ease.inOut(seg(local, 0.6, 1.4));
-        const stroke = Math.sin(local * 2.2) * 0.08 * k;
-        p = mixPose(p, { ...p, shoulderR: [r.shoulderR[0] + stroke, r.shoulderR[1], r.shoulderR[2]], elbowR: r.elbowR, handR: r.handR }, k);
-        expr = 'happy'; if (local > 4) expr = 'closed';
       }
       p = withIdle(p, id, 0.8);
       nb.pose(p);
@@ -665,10 +630,10 @@ export function build({ kit, chars, camera, sched, renderer }) {
     {
       const id = idle(sparrow, t, { seed: 23 });
       let p = { ...RELAX }; let expr = 'worried'; let talk = 0;
-      sparrow.root.visible = !fieldNow && b !== 'settle';
+      sparrow.root.visible = !fieldNow;
       sparrow.root.position.set(LAMP.perch[0], LAMP.perch[1] + 0.012, LAMP.perch[2]); sparrow.root.rotation.y = -0.3;
       if (beat.index >= HOME) {
-        const sing = b === 'home' ? seg(local, 1.6, 2.0) : b === 'stars' || b === 'sky' ? 0.7 : 1;
+        const sing = b === 'home' ? seg(local, 1.6, 2.0) : sky ? 0.7 : 1;
         talk = sing * (0.5 + 0.5 * Math.sin(t * 17)) * (0.6 + 0.4 * Math.sin(t * 5.3));
         p.head = [-0.35 * sing, Math.sin(t * 3) * 0.2, 0]; expr = sing > 0.5 ? 'joy' : 'happy';
       } else { p.head = [0.35, Math.sin(t * 0.6) * 0.3, 0]; }

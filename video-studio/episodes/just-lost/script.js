@@ -12,10 +12,14 @@
 //
 // REVISION 2 (the user's notes): the flock sleeps in a barn; the Neighbor counts
 // nine ordinary (four-legged) lambs and the little one, our upright Lamb, is the
-// one missing. Lines 1, 2 and 5 are new; the user approved them. After the last
-// line comes a short wordless ending (the flock settling in the barn, the night
-// sky) for the user's worship song, with the verse and then a quote card. The
-// video runs its natural length (the user decided against a fixed 2:00).
+// one missing. Lines 1, 2 and 5 are new; the user approved them. The video runs
+// its natural length (the user decided against a fixed 2:00).
+//
+// REVISION 3 (the user's notes): no dead air at the end. The wordless scenes
+// (the flock settling for the night, Jesus and Clay under the stars) are gone:
+// right after the last line the camera pulls back from the barn into the sky
+// for the verse and then the quote card, which stay quiet for the user's
+// worship music.
 
 export const script = {
   title: 'Just Lost',
@@ -64,10 +68,8 @@ export const script = {
     // Back at the barn: the Lamb runs home to the Neighbor and the flock.
     { shot: 'home', pre: 0.9, lines: [{ who: 'JESUS', text: 'You never have to find your way back alone.', say: 'You never have to find your way back...\nalone.' }], minDur: 5.2 },
     { shot: 'final', lines: [{ who: 'JESUS', text: "Just call My name. And I'll be there.", say: "[warmly] Just call My name...\nAnd I'll be there." }], tail: 1.2 },
-    // The wordless ending (for the worship song): the flock settles for the
-    // night, Jesus and Clay under the stars, then the sky with the verse and the quote.
-    { shot: 'settle', dur: 6 },
-    { shot: 'stars', dur: 5 },
+    // Straight on from the last line: the camera pulls back from the barn into
+    // the sky, where the verse and then the quote card appear.
     { shot: 'sky', dur: 4 },
   ],
 };
