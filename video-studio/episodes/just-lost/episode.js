@@ -20,6 +20,17 @@ export const script = {
   post: { vignette: 0.3, desat: 0.06, contrast: 1.0, saturation: 1.08, grain: 0.016 },
 };
 
+// Post thumbnail (tools/thumb.mjs): walking home under the night sky, Jesus with
+// the little one in His arms and Clay with the lantern, from low in front so the
+// sky leaves room for the title. The title asks Clay's question from the hook.
+export const thumb = {
+  t: 49.5,
+  camera: { from: [-11.32, 0.6, 0.18], look: [-14.57, 1.72, -0.27], fov: 52 },
+  kicker: 'Little Clay Stories · Episode 2',
+  title: ['Just one', 'lamb?'],
+  accent: 1, // the line set in gold
+};
+
 const PI = Math.PI;
 const V = (...a) => new THREE.Vector3(...a);
 const yawTo = (from, to) => Math.atan2(to[0] - from[0], to[1] - from[1]);

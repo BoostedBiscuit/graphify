@@ -27,5 +27,6 @@ export const verses = [
   { id: 'hebrews-13-5', text: 'I will never leave thee, nor forsake thee.', ref: 'Hebrews 13:5' },
 ];
 
-// blurred behind the cards: Jesus lifting the lantern under the moon; Jesus with the lamb in His arms
-export const backs = [28.0, 43.5];
+// blurred behind the cards: Jesus lifting the lantern in the night field (fieldNight);
+// Jesus with the little one in His arms on the way home (jesusDown)
+export const backs = [30.6, 53.5];
