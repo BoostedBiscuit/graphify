@@ -1,7 +1,7 @@
 # Story options for the next episode
 
-Episode 1 was "Just Clay"; option 6 below became Episode 2, "Just Lost". The options for Episode 3 are at the end
-("Episode 3 options"); the earlier unpicked options are all still available.
+Episode 1 was "Just Clay"; option 6 below became Episode 2, "Just Lost"; option H became Episode 3, "Just Give Up".
+The other options are all still available.
 
 Option 1 is "Just a Sparrow" (see `just-a-sparrow/story.md`). Options 2 to 5 are below.
 Pause marks are left out on purpose: the user adds them.
@@ -228,7 +228,7 @@ Ending: Clay splits it into three tiny pieces. CLAY: "It's tiny now... but it ta
 Verse: "It is more blessed to give than to receive." Part of Acts 20:35 KJV
 Voices: existing only. Build: a strawberry patch.
 
-## H. "Just Give Up"
+## H. "Just Give Up" (picked by the user for Episode 3; full draft in `just-give-up/story.md`)
 Hook: "Jesus, I'll never get it right."
 A windy day on the hill. Clay tries to fly the kite the Neighbor made: it crashes, and crashes again, while
 Sparrow flies circles around it. Clay throws down the string: "I quit."
