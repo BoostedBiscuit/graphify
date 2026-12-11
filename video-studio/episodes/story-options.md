@@ -1,5 +1,8 @@
 # Story options for the next episode
 
+Episode 1 was "Just Clay"; option 6 below became Episode 2, "Just Lost". The options for Episode 3 are at the end
+("Episode 3 options"); the earlier unpicked options are all still available.
+
 Option 1 is "Just a Sparrow" (see `just-a-sparrow/story.md`). Options 2 to 5 are below.
 Pause marks are left out on purpose: the user adds them.
 
@@ -157,3 +160,32 @@ Sparrow laughed at Clay's crack in front of everyone. Now he says sorry, and Cla
 Key line: JESUS: "Forgiving him doesn't mean it didn't hurt. It means you stop carrying it."
 Verse: "And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you." Ephesians 4:32 KJV
 Voices: Sparrow needs a new voice.
+
+# Episode 3 options
+
+## A. "Just Passing By" (recommended; full draft in `just-passing-by/story.md`)
+Hook: "Jesus, can't somebody else help her?"
+Clay is hurrying to hear Sparrow sing at noon when the Neighbor falls in the lane. Clay wants to let "somebody
+else" help, but nobody else is there. Clay stops, helps, misses the song, and Sparrow comes to sing for them.
+Key lines: JESUS: "Look around. Who else is here?" JESUS: "Whenever you stop for someone who's hurting, you stop for Me."
+Verse: "Verily I say unto you, Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me." Matthew 25:40 KJV
+Voices: existing only.
+
+## B. "Just Two Loaves"
+Hook: "Jesus, what if what I bring isn't enough?"
+At the Neighbor's harvest supper everyone brings something big. Clay brings one small, lopsided loaf and hides it
+behind the others. Jesus asks for it, gives thanks and breaks it, and somehow there is enough for everyone.
+Key lines: CLAY: "It's just one little loaf." JESUS: "Little is enough when you put it in My hands."
+Verse: "There is a lad here, which hath five barley loaves, and two small fishes: but what are they among so many?" John 6:9 KJV
+Voices: existing only. New to build: a long table outdoors, a loaf that keeps breaking into more.
+
+## C. "Just Too Small"
+Hook: "Jesus, I'm too small to help."
+Sparrow's nest has fallen into a narrow gap behind the barn wall. Clay and the Neighbor can't reach it, and Clay
+tells the Lamb it's too small to help. Jesus says, "Let the little one try." The Lamb squeezes through and brings
+the nest back.
+Key lines: CLAY: "This is a job for the big ones." JESUS: "Nobody is too small for what I made them for."
+Verse: "For who hath despised the day of small things?" Part of Zechariah 4:10 KJV
+Voices: existing only (the Lamb has no lines, only bleats). New to build: a nest, the gap behind the barn.
+
+Check every verse against a printed KJV before a card is rendered.
