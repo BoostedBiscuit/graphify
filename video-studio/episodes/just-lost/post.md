@@ -6,6 +6,11 @@ The quote pictures are in `out/just-lost/quotes/` (`card/` to post, `overlay/` t
 `node tools/quotes.mjs --ep episodes/just-lost/episode.js` from `quotes.js`.
 The verse wording in the caption matches the verse card (Luke 19:10, KJV).
 
+Music: the user added "Broken Vessels (Amazing Grace)", the Hillsong Worship original recording, in their own editor.
+The caption credits it. The songwriter credit (Joel Houston and Jonas Myrin, with John Newton's "Amazing Grace" words)
+is from memory: check it against the official release credits before posting. A credit is not a license: whether
+the recording may be used in the post depends on the platform's music rules or a license from the rights holders.
+
 ## Caption
 
 ```text
@@ -18,6 +23,9 @@ Luke 19:10 (KJV)
 
 Send this to someone who feels far away right now. 🤍
 Follow Little Clay Stories for more short stories with Jesus. 🕊️
+
+🎵 Song: "Broken Vessels (Amazing Grace)" by Hillsong Worship
+Written by Joel Houston & Jonas Myrin, with lyrics from "Amazing Grace" by John Newton
 
 #LittleClayStories #Jesus #Faith #ChristianAnimation #BibleVerse #GodsLove #GoodShepherd #LostSheep
 ```
