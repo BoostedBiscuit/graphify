@@ -189,3 +189,62 @@ Verse: "For who hath despised the day of small things?" Part of Zechariah 4:10 K
 Voices: existing only (the Lamb has no lines, only bleats). New to build: a nest, the gap behind the barn.
 
 Check every verse against a printed KJV before a card is rendered.
+
+## More Episode 3 options (the user asked for more)
+
+## D. "Just One Word"
+Hook: "Jesus, I don't know the right words to pray."
+Supper outside the barn at dusk. The Neighbor prays a long, beautiful prayer; then it's Clay's turn and Clay
+freezes. Afterwards Clay admits to Jesus that the only prayer Clay knows is one word: "Help."
+Key lines: CLAY: "Hers was so beautiful. Mine was just... 'help.'" JESUS: "'Help' is a whole prayer. I'm not listening for fancy words. I'm listening for you."
+Ending: at the next meal Clay prays, "Thank You... and help." The Neighbor smiles and says, "Amen."
+Verse: "for your Father knoweth what things ye have need of, before ye ask him." Part of Matthew 6:8 KJV
+Voices: existing only. Build: a supper table by the barn (the farm set exists).
+
+## E. "Just the New One"
+Hook: "Jesus, why won't anyone play with him?"
+A little goat arrives at the farm. The flock huddles away from him and he stands alone by the fence. Clay isn't
+sure either ("He's got horns!") until Jesus reminds Clay how it felt to think you don't fit in.
+Key lines: JESUS: "I made him too." JESUS: "Remember how it felt when you thought you didn't belong?"
+Ending: the Lamb goes first and shares its spot in the straw; Clay invites the goat in, and the flock follows one by one.
+Verse: "Wherefore receive ye one another, as Christ also received us to the glory of God." Romans 15:7 KJV
+Voices: existing only (the goat has no lines, only bleats). Build: a little goat.
+
+## F. "Just Mad"
+Hook: "Jesus, he ruined it!"
+Clay spends all morning shaping a little clay bird as a gift for Sparrow. The Lamb, bouncing around, knocks it off
+the wall and it breaks. Clay shouts, "Go away! You ruin everything!" and the Lamb runs off crying.
+Key lines: JESUS: "The bird can be fixed. What about the words?" CLAY: "I didn't mean it." JESUS: "Then go and tell him."
+Ending: Clay finds the Lamb hiding behind the barn; they fix the bird together. It's lopsided now, and Sparrow loves it anyway.
+Verse: "A soft answer turneth away wrath: but grievous words stir up anger." Proverbs 15:1 KJV
+Voices: existing only. Build: the little clay bird, whole and broken.
+
+## G. "Just Mine" (light, funny)
+Hook: "Jesus, but it's MINE."
+Clay finds the first strawberry of summer: big, red, perfect. Then the Lamb looks at it with huge eyes, and
+Sparrow lands beside it. Clay hides it behind their back, while the Neighbor is handing out her whole basket to everyone.
+Key lines: CLAY: "I found it first!" JESUS: "You did. So what will you do with it?"
+Ending: Clay splits it into three tiny pieces. CLAY: "It's tiny now... but it tastes better." JESUS: "Sharing always does."
+Verse: "It is more blessed to give than to receive." Part of Acts 20:35 KJV
+Voices: existing only. Build: a strawberry patch.
+
+## H. "Just Give Up"
+Hook: "Jesus, I'll never get it right."
+A windy day on the hill. Clay tries to fly the kite the Neighbor made: it crashes, and crashes again, while
+Sparrow flies circles around it. Clay throws down the string: "I quit."
+Key lines: JESUS: "How many times did you fall when you were learning to walk?" CLAY: "A lot?" JESUS: "And I never once thought you should quit."
+Ending: Jesus runs beside Clay and the kite finally rises. CLAY: "I'm still not good at this." JESUS: "You don't have to be good at it. Just don't let go."
+Verse: "For a just man falleth seven times, and riseth up again" Part of Proverbs 24:16 KJV
+Voices: existing only. Build: a hilltop (the field set is close), wind, a kite.
+
+## I. "Just Close Your Eyes" (a bedtime story)
+Hook: "Jesus, will You still be here when I fall asleep?"
+Night in the barn. The Lamb can't sleep, and neither can Clay: every creak sounds like something. Clay asks
+whether Jesus will leave once they're asleep.
+Key lines: JESUS: "I don't sleep. I'll watch over you all night." JESUS: "Close your eyes. I'll keep Mine open."
+Ending: the Lamb curls up against Clay, Sparrow hums softly, and Jesus sits by the door with the lantern.
+Verse: "Behold, he that keepeth Israel shall neither slumber nor sleep." Psalm 121:4 KJV
+Alternative: "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety." Psalm 4:8 KJV
+Voices: existing only. Build: very little (the barn and the lantern from Episode 2).
+
+Check every verse against a printed KJV before a card is rendered.
