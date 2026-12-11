@@ -1,6 +1,7 @@
 # "Just Give Up": Episode 3 story (draft for review)
 
-**Status:** the user picked this story (option H in `../story-options.md`). Dialogue drafted for the user's review.
+**Status:** the user picked this story (option H in `../story-options.md`). Revision 1: slower pacing, at the
+user's request (26 lines; the first draft had 19). Dialogue drafted for the user's review.
 Pause marks and emotion cues come after the lines are approved. No voices recorded yet.
 
 **In one sentence:** On a windy hilltop Clay tries to fly the kite the Neighbor made. It crashes three times and
@@ -11,9 +12,9 @@ runs beside Clay until the kite flies, and tells Clay the only thing that matter
 to be good at something to keep going with Him. He holds on to us (Psalm 37:24).
 
 ## Cast
-- **CLAY** (main character). 9 lines.
-- **JESUS** (advisor). 6 lines.
-- **NEIGHBOR** (she). 3 lines. She made the kite and cheers Clay on.
+- **CLAY** (main character). 13 lines.
+- **JESUS** (advisor). 8 lines.
+- **NEIGHBOR** (she). 5 lines. She made the kite, shows Clay how to fly it and cheers Clay on.
 - **SPARROW** (male). No lines. He loops around the kite as it crashes, then flies beside it and sings once it's up.
 - **LAMB**. No lines: it giggles (a bleat) at the crashes, then hops and cheers at the end.
 
@@ -37,52 +38,74 @@ edge may crop below the hips; nobody is cut by the sides or the top).
 
 | # | Shot | Framing | What we see | Line |
 |---|------|---------|-------------|------|
-| 1 | The hilltop | full | Wind in the grass. The Neighbor hands Clay a bright kite with a long tail; Jesus and the Lamb stand by. | **NEIGHBOR:** "Here, I made this for you. The wind is perfect today!" |
-| 2 | Clay | close | Clay holds the kite up, thrilled. | **CLAY:** "My very own kite! Watch this, Jesus!" |
-| 3 | Try 1 | full | Clay runs; the kite lifts, wobbles, and nosedives into the grass. Clay stops, embarrassed. | **CLAY:** "That was... just practice." |
-| 4 | Try 2 | full | Up again, a spin, another crash. The Lamb giggles; Sparrow loops around the fallen kite. | **CLAY:** "Sparrow makes flying look so easy!" |
-| 5 | Try 3 | full | The kite dives into the bush. Clay throws down the string. | **CLAY:** "That's it. I quit!" |
-| 6 | The Neighbor | close | Surprised, hands on hips. | **NEIGHBOR:** "Already? You've only tried three times!" |
-| 7 | Clay | close | Clay sits down in the grass, arms crossed, looking away. | **CLAY:** "I'll never get it right. I'm just no good at this." |
-| 8 | Jesus | close | Jesus sits down beside Clay. Gentle, a small smile. | **JESUS:** "How many times did you fall when you were learning to walk?" |
-| 9 | Clay | close | Clay thinks about it. | **CLAY:** "A lot?" |
-| 10 | Jesus | close | Warm. | **JESUS:** "And I never once thought you should quit." |
-| 11 | Two-shot | full | Clay looks at the kite in the bush. | **CLAY:** "But what if it falls again?" |
-| 12 | Jesus | close | Jesus gets up and frees the kite from the bush. | **JESUS:** "Then we'll pick it up again. Together." |
-| 13 | Jesus and Clay | full | He hands Clay the string. | **JESUS:** "Come on. Let's run." |
-| 14 | The run | full | Jesus and Clay run side by side down the slope; the kite catches the wind and climbs high. | **CLAY:** "It's going up! It's really flying!" |
-| 15 | The Neighbor | full | The Neighbor claps; the Lamb hops; Sparrow flies beside the kite, singing. | **NEIGHBOR:** "You did it! Look at you go!" |
-| 16 | Clay | close | Clay holds the string with both hands, grinning, then looks up at Jesus. | **CLAY:** "I'm still not very good at this." |
-| 17 | Jesus | close | Jesus watches the kite with Clay. | **JESUS:** "You don't have to be good at it. Just don't let go." |
-| 18 | Clay | close | Clay glances at the string. | **CLAY:** "Of the string?" |
-| 19 | Final | close | Jesus puts His hand on Clay's shoulder. | **JESUS:** "Of Me. I'll never let go of you." |
-| 20 | The sky (no words) | full | Straight after the last line the camera follows the string up to the kite, high in the bright sky: the verse card, then the quote card (no dead air). | |
+| 1 | The hilltop | full | Wind in the grass, clouds drifting, the windmill turning below. The Neighbor hands Clay a bright kite with a long ribbon tail; Jesus and the Lamb stand by. | **NEIGHBOR:** "Here, I made this for you. The wind is perfect today!" |
+| 2 | Clay | close | Clay holds the kite up and turns it in the light, amazed. | **CLAY:** "My very own kite?" |
+| 3 | The Neighbor | close | She shows how: one arm out, pointing into the wind. | **NEIGHBOR:** "Run into the wind, and let the string out slowly." |
+| 4 | Clay and Jesus | full | Clay backs up the slope, holding the kite high. | **CLAY:** "Watch this, Jesus!" |
+| 5 | Jesus | close | Jesus smiles and settles in to watch. | **JESUS:** "I'm watching." |
+| 6 | Try 1 | full | *(A moment without words: Clay runs; the kite lifts a little, wobbles, and nosedives into the grass with a thump.)* Clay stops, embarrassed. | **CLAY:** "That was... just practice." |
+| 7 | The Neighbor | close | Encouraging, she claps once. | **NEIGHBOR:** "Good start! Let out a little more string." |
+| 8 | Try 2 | full | *(Without words: this time the kite climbs higher, then spins and crashes. The Lamb giggles; Sparrow loops around the fallen kite and lands on it.)* | **CLAY:** "Sparrow makes flying look so easy!" |
+| 9 | Clay | close | Clay brushes grass off the kite, jaw set. | **CLAY:** "Okay. One more time." |
+| 10 | Try 3 | full | *(Without words: a gust; the kite dives straight into the bush and the string tangles.)* Clay throws the string down. | **CLAY:** "That's it. I quit!" |
+| 11 | The Neighbor | close | Surprised. | **NEIGHBOR:** "Already? You've only tried three times!" |
+| 12 | Clay alone | full | *(A quiet moment: Clay walks off and sits in the grass with his back to the others; only the wind.)* | **CLAY:** "I'll never get it right. I'm just no good at this." |
+| 13 | Jesus sits down | full | *(Without words: Jesus walks over and sits beside Clay. For a moment they just watch the windmill turn.)* | **JESUS:** "How many times did you fall when you were learning to walk?" |
+| 14 | Clay | close | Clay thinks about it. | **CLAY:** "A lot?" |
+| 15 | Jesus | close | Warm. | **JESUS:** "And I never once thought you should quit." |
+| 16 | Clay | close | Clay glances back at the Neighbor and the Lamb, embarrassed. | **CLAY:** "But everyone saw me fall." |
+| 17 | Jesus | close | Gentle. | **JESUS:** "They saw you try. That's the brave part." |
+| 18 | Two-shot | full | Clay looks over at the kite in the bush. | **CLAY:** "But what if it falls again?" |
+| 19 | Jesus | close | Jesus stands and holds out His hand. | **JESUS:** "Then we'll pick it up again. Together." |
+| 20 | The bush | full | *(Without words: Jesus frees the kite from the bush and straightens its tail, then hands Clay the string.)* | **JESUS:** "Come on. This time, I'll run with you." |
+| 21 | The run | full | *(Without words: Jesus and Clay run side by side down the slope; the kite catches the wind and climbs, higher and higher.)* | **CLAY:** "It's going up... It's really flying!" |
+| 22 | The Neighbor | full | The Neighbor claps; the Lamb hops; Sparrow flies beside the kite, singing. | **NEIGHBOR:** "You did it! Look at you go!" |
+| 23 | Clay | close | Clay holds the string with both hands, grinning. | **CLAY:** "I'm still not very good at this." |
+| 24 | Jesus | close | Jesus watches the kite with Clay. | **JESUS:** "You don't have to be good at it. Just don't let go." |
+| 25 | Clay | close | Clay glances down at the string. | **CLAY:** "Of the string?" |
+| 26 | Final | close | Jesus puts His hand on Clay's shoulder. | **JESUS:** "Of Me. I'll never let go of you." |
+| 27 | The sky (no words) | full | Straight after the last line the camera follows the string up to the kite, high in the bright sky: the verse card, then the quote card (no dead air). | |
 
-Length: 19 lines, like Episode 2 (18 lines, about 1:09 of dialogue), so probably about 1:10 of dialogue plus the
-verse and quote cards, about 1:30 in all. Not fixed.
+**Pacing (revision 1, the user's note: the first draft moved too fast).** The story now builds more slowly:
+the Neighbor shows Clay how to fly the kite before the first try; each crash gets its own moment and its own
+reaction, and Clay tries once more before quitting; after quitting there is a quiet moment alone before Jesus
+sits down; Clay admits the real hurt ("everyone saw me fall") before the turnaround; and the kite takes its time
+to climb. The moments marked *without words* are short (about 2 to 3 seconds each) and full of action and sound
+(running, wind, the kite thumping down, the Lamb giggling), so the slower pace doesn't turn into dead air. Once
+the voices are recorded, the pause marks and the holds before and after lines give the important lines more room.
+
+Length: 26 lines (the first draft had 19; Episode 2 has 18, about 1:09 of dialogue). Roughly 1:45 to 2:00 in all
+with the verse and quote cards, as an estimate: the real length depends on the recorded voices. Not fixed.
 
 ## Dialogue only (for pause marks)
 
 ```
 1   NEIGHBOR:  Here, I made this for you. The wind is perfect today!
-2   CLAY:      My very own kite! Watch this, Jesus!
-3   CLAY:      That was... just practice.
-4   CLAY:      Sparrow makes flying look so easy!
-5   CLAY:      That's it. I quit!
-6   NEIGHBOR:  Already? You've only tried three times!
-7   CLAY:      I'll never get it right. I'm just no good at this.
-8   JESUS:     How many times did you fall when you were learning to walk?
-9   CLAY:      A lot?
-10  JESUS:     And I never once thought you should quit.
-11  CLAY:      But what if it falls again?
-12  JESUS:     Then we'll pick it up again. Together.
-13  JESUS:     Come on. Let's run.
-14  CLAY:      It's going up! It's really flying!
-15  NEIGHBOR:  You did it! Look at you go!
-16  CLAY:      I'm still not very good at this.
-17  JESUS:     You don't have to be good at it. Just don't let go.
-18  CLAY:      Of the string?
-19  JESUS:     Of Me. I'll never let go of you.
+2   CLAY:      My very own kite?
+3   NEIGHBOR:  Run into the wind, and let the string out slowly.
+4   CLAY:      Watch this, Jesus!
+5   JESUS:     I'm watching.
+6   CLAY:      That was... just practice.
+7   NEIGHBOR:  Good start! Let out a little more string.
+8   CLAY:      Sparrow makes flying look so easy!
+9   CLAY:      Okay. One more time.
+10  CLAY:      That's it. I quit!
+11  NEIGHBOR:  Already? You've only tried three times!
+12  CLAY:      I'll never get it right. I'm just no good at this.
+13  JESUS:     How many times did you fall when you were learning to walk?
+14  CLAY:      A lot?
+15  JESUS:     And I never once thought you should quit.
+16  CLAY:      But everyone saw me fall.
+17  JESUS:     They saw you try. That's the brave part.
+18  CLAY:      But what if it falls again?
+19  JESUS:     Then we'll pick it up again. Together.
+20  JESUS:     Come on. This time, I'll run with you.
+21  CLAY:      It's going up... It's really flying!
+22  NEIGHBOR:  You did it! Look at you go!
+23  CLAY:      I'm still not very good at this.
+24  JESUS:     You don't have to be good at it. Just don't let go.
+25  CLAY:      Of the string?
+26  JESUS:     Of Me. I'll never let go of you.
 ```
 
 ## Closing verse card (choose one)
