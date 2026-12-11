@@ -1,7 +1,8 @@
 # "Just Give Up": Episode 3 story (draft for review)
 
 **Status:** the user picked this story (option H in `../story-options.md`). Revision 1: slower pacing, at the
-user's request (26 lines; the first draft had 19). Dialogue drafted for the user's review.
+user's request (26 lines; the first draft had 19). The user asked for expressions and pauses to be added (see
+"Voice script" below) and will edit them. No voices recorded yet.
 Pause marks and emotion cues come after the lines are approved. No voices recorded yet.
 
 **In one sentence:** On a windy hilltop Clay tries to fly the kite the Neighbor made. It crashes three times and
@@ -107,6 +108,51 @@ with the verse and quote cards, as an estimate: the real length depends on the r
 25  CLAY:      Of the string?
 26  JESUS:     Of Me. I'll never let go of you.
 ```
+
+## Voice script: expressions and pauses (draft 1, for the user to edit)
+
+The user asked for expressions and pauses to be added; the user edits them afterwards. Same conventions as
+Episode 2 (all three voices on the expressive v3 model):
+- `[tag]` at the start says how the line is spoken. It is a cue for the voice, not a spoken word.
+- `...` is a pause; two spaces between sentences are a short breath.
+- A line that continues on the next row has a longer pause at the break (`\n` in `script.js`).
+
+```
+1   NEIGHBOR:  [cheerful] Here, I made this for you!  The wind is perfect today!
+2   CLAY:      [gasps] My very own... kite?
+3   NEIGHBOR:  [warmly] Run into the wind...  and let the string out slowly.
+4   CLAY:      [excited] Watch this, Jesus!
+5   JESUS:     [chuckles] I'm watching.
+6   CLAY:      [embarrassed] That was...  just practice.
+7   NEIGHBOR:  [encouraging] Good start!  Let out a little more string.
+8   CLAY:      [sighs] Sparrow makes flying look... so easy.
+9   CLAY:      [determined] Okay...  One more time.
+10  CLAY:      [frustrated] That's it!  I quit!
+11  NEIGHBOR:  [surprised] Already?  You've only tried three times!
+12  CLAY:      [sadly] I'll never get it right...
+               I'm just no good at this.
+13  JESUS:     [gently] How many times did you fall...  when you were learning to walk?
+14  CLAY:      [quietly] A lot?
+15  JESUS:     [warmly] And I never once...
+               thought you should quit.
+16  CLAY:      [softly] But everyone saw me fall.
+17  JESUS:     [gently] They saw you try.
+               That's the brave part.
+18  CLAY:      [worried] But what if it falls again?
+19  JESUS:     [warmly] Then we'll pick it up again...  Together.
+20  JESUS:     [cheerful] Come on!  This time...  I'll run with you.
+21  CLAY:      [excited] It's going up!  It's... really flying!
+22  NEIGHBOR:  [laughs] You did it!  Look at you go!
+23  CLAY:      [laughs] I'm still...  not very good at this.
+24  JESUS:     [warmly] You don't have to be good at it...
+               Just don't let go.
+25  CLAY:      [curious] Of the string?
+26  JESUS:     [softly] Of Me.
+               I'll never let go of you.
+```
+
+The voice reads most cues well, but some may come out differently than intended (a `[gasps]` or `[laughs]` can be
+small or big); any that don't work get changed when the lines are recorded.
 
 ## Closing verse card (choose one)
 > "Though he fall, he shall not be utterly cast down: for the LORD upholdeth him with his hand."
